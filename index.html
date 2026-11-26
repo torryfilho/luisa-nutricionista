@@ -36,21 +36,6 @@
               900: '#4e3210',
               950: '#2c1a06',
             },
-            wa: '#25d366',
-          },
-          keyframes: {
-            fadeInUp: {
-              '0%':   { opacity: '0', transform: 'translateY(24px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
-            fadeIn: {
-              '0%':   { opacity: '0' },
-              '100%': { opacity: '1' },
-            },
-          },
-          animation: {
-            'fade-in-up':  'fadeInUp 0.7s ease both',
-            'fade-in':     'fadeIn 0.6s ease both',
           },
         }
       }
@@ -68,118 +53,220 @@
       caret-color: #855822;
     }
 
-    /* Typography scale & fluid headers */
-    h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; }
-    h2 { font-size: clamp(1.75rem, 3.5vw, 2.375rem); line-height: 1.2; }
-    h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; }
-
-    /* Accordion transition */
-    .accordion-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    #hero-title {
+      font-size: clamp(2.65rem, 6vw, 5.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
     }
-    .accordion-content.open {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
+    #hero-title em {
+      color: #efc29e;
+      font-style: normal;
     }
 
-    /* Header scroll transparency */
+    /* Logo Horizontal: nítida e clara no hero escuro, cores originais no scroll claro */
+    #header .header-logo {
+      filter: brightness(0) invert(1);
+      transition: filter 0.4s ease, opacity 0.3s ease;
+    }
+    #header.hero-scrolled .header-logo {
+      filter: none;
+    }
+
+    /* Header: starts transparent over dark hero, becomes white/warm on scroll */
     #header {
-      transition: background-color 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.3s ease;
+      background-color: transparent;
+      border-bottom-color: transparent;
+      transition: background-color 0.45s ease, backdrop-filter 0.45s ease,
+                  border-color 0.45s ease, box-shadow 0.3s ease;
     }
-    #header.scrolled-far {
-      background-color: rgba(255, 255, 255, 0.65);
+    #header.hero-scrolled {
+      background-color: rgba(255, 253, 250, 0.94);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(250, 214, 188, 0.5);
+      box-shadow: 0 1px 20px rgba(78, 50, 16, 0.08);
     }
-    #header.scrolled-mid {
-      background-color: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
+    /* Nav links: white on dark hero, dark when scrolled */
+    #header .nav-link {
+      color: rgba(255,255,255,0.9);
+    }
+    #header.hero-scrolled .nav-link {
+      color: #4e3210;
+    }
+    #header .nav-link:hover { color: #fff; }
+    #header.hero-scrolled .nav-link:hover { color: #855822; }
+    #header .nav-link::after { background-color: rgba(255,255,255,0.7); }
+    #header.hero-scrolled .nav-link::after { background-color: #855822; }
+    /* Hamburger icon */
+    #hamburger { color: rgba(255,255,255,0.9); }
+    #header.hero-scrolled #hamburger { color: #4e3210; }
+    /* CTA button: outlined on dark, filled on light */
+    #header .header-cta {
+      background-color: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #header .header-cta:hover {
+      background-color: rgba(255,255,255,0.2);
+      border-color: #fff;
+    }
+    #header.hero-scrolled .header-cta {
+      background-color: #855822;
+      border-color: #855822;
+      color: #fff;
+    }
+    #header.hero-scrolled .header-cta:hover {
+      background-color: #6d471a;
+      border-color: #6d471a;
     }
 
-    /* Mobile menu */
+    :root {
+      --header-height: 72px;
+      --espresso: #261810;
+      --menu-motion: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      --whatsapp-action: #146541;
+      --whatsapp-hover: #0d5133;
+    }
+
+    html {
+      scroll-padding-top: calc(var(--header-height) + 1rem);
+    }
+
+    #header .header-bar { height: var(--header-height); }
+    #header:has(#hamburger[aria-expanded="true"]) { background-color: var(--espresso); }
+    #header.hero-scrolled:has(#hamburger[aria-expanded="true"]) { background-color: #fffdfa; }
+
+    .menu-line { transition: transform var(--menu-motion), opacity var(--menu-motion); }
+    .menu-line-top { transform-origin: 12px 6px; }
+    .menu-line-middle { transform-origin: 12px 12px; }
+    .menu-line-bottom { transform-origin: 12px 18px; }
+    #hamburger[aria-expanded="true"] .menu-line-top { transform: translateY(6px) rotate(45deg); }
+    #hamburger[aria-expanded="true"] .menu-line-middle { transform: scaleX(0.4); opacity: 0; }
+    #hamburger[aria-expanded="true"] .menu-line-bottom { transform: translateY(-6px) rotate(-45deg); }
+
     #mobile-menu {
-      transition: max-height 0.3s ease, opacity 0.3s ease;
-      max-height: 0;
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100vh - var(--header-height));
+      max-height: calc(100dvh - var(--header-height));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background-color: var(--espresso);
+      box-shadow: 0 12px 24px #1b120d38;
+      visibility: hidden;
       opacity: 0;
-      overflow: hidden;
+      transform: translateY(-0.375rem);
+      transition: opacity var(--menu-motion), transform var(--menu-motion), visibility var(--menu-motion);
     }
-    #mobile-menu.open {
-      max-height: 400px;
-      opacity: 1;
-    }
-
-    /* Chevron rotation */
-    .chevron-icon {
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .chevron-icon.rotated {
-      transform: rotate(180deg);
-    }
-
-    /* Section fade-in on scroll */
-    .section-animate {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .section-animate.visible {
+    #mobile-menu:not([inert]) {
+      visibility: visible;
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Stagger children */
-    .stagger-children > * {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+    #inicio {
+      background: radial-gradient(ellipse at 76% 48%, #42291d, var(--espresso) 58%, #1b120d);
     }
-    .stagger-children.visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
-    .stagger-children.visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
-    .stagger-children.visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
-    .stagger-children.visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
-    .stagger-children.visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
 
-    /* Motion sensitivity (prefers-reduced-motion) */
+    .site-footer {
+      background-color: var(--espresso);
+      color: #fdeee4;
+    }
+
+    .hero-layout {
+      display: grid;
+      align-items: center;
+      gap: clamp(1.75rem, 5vw, 5rem);
+      padding-top: calc(var(--header-height) + 2.25rem);
+      padding-bottom: clamp(2rem, 6vw, 5rem);
+    }
+
+    .hero-portrait {
+      width: min(100%, 23rem);
+      aspect-ratio: 4 / 5;
+      justify-self: center;
+      overflow: hidden;
+      border: 1px solid #dcb08b66;
+      border-radius: 48% 48% 1.25rem 1.25rem / 31% 31% 1.25rem 1.25rem;
+      background-color: #3d281c;
+    }
+
+    .hero-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+    }
+
+    .hero-proof { font-variant-numeric: tabular-nums; }
+    .section-title { text-wrap: balance; }
+    .wa-action {
+      background-color: var(--whatsapp-action);
+      color: #fff;
+    }
+    .wa-action:hover { background-color: var(--whatsapp-hover); }
+    .wa-action:focus-visible,
+    .floating-whatsapp:focus-visible {
+      outline: 2px solid var(--whatsapp-action);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 3px white;
+    }
+
+    .floating-whatsapp {
+      right: max(0.875rem, env(safe-area-inset-right));
+      bottom: max(0.875rem, env(safe-area-inset-bottom));
+    }
+    .floating-whatsapp[hidden] { display: none; }
+
+    .field-error:empty { display: none; }
+    #contact-form [data-invalid] { border-color: #991b1b; }
+
+    summary { list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible {
+      outline: 2px solid #855822;
+      outline-offset: -4px;
+    }
+    .chevron-icon { transition: transform 0.2s ease; }
+    details[open] .chevron-icon { transform: rotate(180deg); }
+
+    @media (max-width: 359px) {
+      #hero-title { font-size: 2.55rem; }
+      .hero-layout { padding-top: calc(var(--header-height) + 1.5rem); }
+    }
+
+    @media (min-width: 768px) {
+      .hero-layout {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        min-height: max(42rem, 100vh);
+        min-height: max(42rem, 100svh);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      :root { --header-height: 80px; }
+      .hero-portrait { width: min(100%, 26rem); }
+      .floating-whatsapp {
+        right: max(1.5rem, env(safe-area-inset-right));
+        bottom: max(1.5rem, env(safe-area-inset-bottom));
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .section-animate,
-      .stagger-children > * {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      .accordion-content {
-        transition: none !important;
-      }
-      #mobile-menu {
-        transition: none !important;
-      }
-      .chevron-icon {
-        transition: none !important;
-      }
-    }
-
-    /* Landscape mobile adaptation (compact header on short screens) */
-    @media (max-height: 500px) and (orientation: landscape) {
-      #header > div {
-        height: 56px;
-      }
-      #inicio {
-        padding-top: 56px;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
     }
 
     /* Print adaptation (clean document format for printing or PDF export) */
     @media print {
       #header,
       #mobile-menu,
-      a[aria-label="WhatsApp"],
-      #form-error,
+      .floating-whatsapp,
+      .field-error,
       button[type="submit"] {
         display: none !important;
       }
@@ -188,150 +275,133 @@
         color: #111 !important;
       }
       #inicio {
+        background: #fff !important;
+        color: #111 !important;
         padding-top: 0 !important;
       }
+      #inicio * {
+        color: #111 !important;
+      }
+      .hero-layout { min-height: 0; }
       section {
         padding-top: 2rem !important;
         padding-bottom: 2rem !important;
         page-break-inside: avoid;
       }
-      .accordion-content {
-        grid-template-rows: 1fr !important;
-      }
-      .accordion-inner {
-        overflow: visible !important;
-      }
+      details::details-content { content-visibility: visible; }
     }
   </style>
 </head>
 
 <body class="font-sans bg-white text-brand-900 antialiased">
 
-  <!-- ===================== HEADER ===================== -->
-  <header id="header" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/95 border-b border-brand-200/60 transition-all duration-400">
-    <div class="max-w-6xl mx-auto px-6 h-[80px] flex items-center justify-between">
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">
+    Ir para o conteúdo
+  </a>
 
-      <!-- Logo + Nome -->
-      <a href="#inicio" class="flex flex-col items-center gap-0.5 group select-none">
-        <img src="assets/Logo-Horizontal.svg" class="w-40 h-40 drop-shadow-sm group-hover:scale-105 transition-transform duration-200" />
+  <!-- ===================== HEADER ===================== -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 border-b transition-all">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 header-bar flex items-center justify-between">
+
+      <!-- Logo Horizontal -->
+      <a href="#inicio" class="flex items-center group select-none py-1">
+        <img src="assets/Logo-Horizontal.svg" alt="Luísa Geovanna Nutricionista" class="header-logo h-9 sm:h-10 md:h-11 w-auto max-w-[210px] sm:max-w-[260px] object-contain transition-all duration-300 group-hover:scale-[1.02]" />
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-6" aria-label="Navegação principal">
-        <a href="#inicio"   class="text-sm font-medium text-brand-800 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded px-1 transition-colors duration-200 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:bg-brand-700 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5">Início</a>
-        <a href="#sobre"    class="text-sm font-medium text-brand-800 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded px-1 transition-colors duration-200 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:bg-brand-700 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5">Sobre</a>
-        <a href="#servicos" class="text-sm font-medium text-brand-800 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded px-1 transition-colors duration-200 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:bg-brand-700 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5">Serviços</a>
-        <a href="#faq"      class="text-sm font-medium text-brand-800 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded px-1 transition-colors duration-200 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:bg-brand-700 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5">Dúvidas</a>
-        <a href="#contato"  class="text-sm font-medium text-brand-800 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded px-1 transition-colors duration-200 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:bg-brand-700 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5">Contato</a>
+      <nav class="hidden lg:flex items-center gap-5" aria-label="Navegação principal">
+        <a href="#inicio"   class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Início</a>
+        <a href="#sobre"    class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Sobre</a>
+        <a href="#servicos" class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Serviços</a>
+        <a href="#faq"      class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Dúvidas</a>
+        <a href="#contato"  class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Contato</a>
       </nav>
 
       <!-- CTA Button -->
-      <a href="#contato" class="hidden md:inline-flex items-center gap-2 bg-brand-700 text-white text-sm font-semibold px-[18px] py-[10px] rounded-lg shadow-sm hover:bg-brand-800 hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 transition-all duration-200">
-        Agendar Consulta
+      <a href="#contato" class="header-cta hidden lg:inline-flex items-center gap-2 text-sm font-semibold px-[18px] py-[10px] rounded-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 transition-all duration-300">
+        Agendar consulta
       </a>
 
       <!-- Mobile Hamburger -->
-      <button id="hamburger" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg text-brand-800 hover:text-brand-700 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
+      <button id="hamburger" type="button" hidden class="lg:hidden w-11 h-11 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path id="ham-open"   stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          <path id="ham-close"  stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" class="hidden"/>
+          <path class="menu-line menu-line-top" stroke-linecap="round" stroke-width="2" d="M4 6h16"/>
+          <path class="menu-line menu-line-middle" stroke-linecap="round" stroke-width="2" d="M4 12h16"/>
+          <path class="menu-line menu-line-bottom" stroke-linecap="round" stroke-width="2" d="M4 18h16"/>
         </svg>
       </button>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="md:hidden bg-white border-t border-brand-100">
+    <div id="mobile-menu" inert class="lg:hidden border-t border-white/10">
       <nav class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1" aria-label="Navegação móvel">
-        <a href="#inicio"   class="text-base font-medium text-brand-800 py-3 px-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 active:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 transition-colors" onclick="closeMobileMenu()">Início</a>
-        <a href="#sobre"    class="text-base font-medium text-brand-800 py-3 px-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 active:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 transition-colors" onclick="closeMobileMenu()">Sobre</a>
-        <a href="#servicos" class="text-base font-medium text-brand-800 py-3 px-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 active:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 transition-colors" onclick="closeMobileMenu()">Serviços</a>
-        <a href="#faq"      class="text-base font-medium text-brand-800 py-3 px-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 active:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 transition-colors" onclick="closeMobileMenu()">Dúvidas</a>
-        <a href="#contato"  class="text-base font-medium text-brand-800 py-3 px-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 active:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 transition-colors" onclick="closeMobileMenu()">Contato</a>
-        <a href="#contato"  class="mt-3 inline-flex items-center justify-center gap-2 bg-brand-700 text-white text-base font-semibold px-4 py-3.5 rounded-xl hover:bg-brand-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 transition-colors" onclick="closeMobileMenu()">Agendar Consulta</a>
+        <a href="#inicio"   class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Início</a>
+        <a href="#sobre"    class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Sobre</a>
+        <a href="#servicos" class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Serviços</a>
+        <a href="#faq"      class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Dúvidas</a>
+        <a href="#contato"  class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Contato</a>
       </nav>
     </div>
   </header>
 
 
+  <main id="conteudo" tabindex="-1">
   <!-- ===================== HERO ===================== -->
-  <section id="inicio" class="pt-[80px] bg-white">
-    <div class="max-w-6xl mx-auto px-6 py-24 flex flex-col lg:flex-row items-center gap-16">
-
-      <!-- Text Content -->
-      <div class="flex-1 max-w-xl section-animate">
-        <h1 class="font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-brand-900 mb-6">
-          Nutrição que transforma
-          <span class="text-brand-700"> sua rotina</span>
+  <section id="inicio" class="text-white">
+    <div class="hero-layout max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="min-w-0">
+        <h1 id="hero-title" class="font-serif font-semibold mb-5">
+          Nutrição que <em>transforma</em> sua rotina.
         </h1>
-        <p class="text-brand-800 text-lg leading-relaxed mb-8">
+        <p class="text-white/90 text-base lg:text-lg leading-relaxed mb-3 max-w-md">
           Cuidado nutricional individualizado para você alcançar mais saúde, equilíbrio e qualidade de vida.
         </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row flex-wrap gap-4 mb-8 w-full sm:w-auto">
+        <p class="text-brand-200 text-sm font-medium mb-6">
+          Consultas online e presenciais em Anápolis, GO
+        </p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
           <a href="https://wa.me/5562992717766" target="_blank" rel="noopener"
-             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-wa text-white font-semibold text-base px-8 py-4 rounded-xl shadow-md hover:shadow-lg hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wa focus-visible:ring-offset-2 transition-all duration-200">
+             class="wa-action inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2.5 text-white font-semibold text-sm px-5 py-3 rounded-lg transition-colors">
             <img src="assets/icon-whatsapp.svg" alt="" class="w-[18px] h-[18px]" />
-            Fale comigo no WhatsApp
+            Agendar pelo WhatsApp
           </a>
           <a href="#servicos"
-             class="w-full sm:w-auto inline-flex items-center justify-center font-semibold text-base text-brand-700 px-8 py-4 underline underline-offset-4 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded transition-colors duration-200">
-            Ver serviços
+             class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white">
+            Conhecer os serviços
           </a>
         </div>
-
-        <!-- Social Proof Stats -->
-        <div class="border-t border-brand-200 pt-5 flex flex-wrap items-center gap-6">
-          <div class="flex flex-col gap-0.5">
-            <span class="font-bold text-xl text-brand-900">+200</span>
-            <span class="text-xs text-brand-700 font-medium leading-tight">Pacientes atendidos</span>
-          </div>
-          <div class="w-px h-8 bg-brand-200" aria-hidden="true"></div>
-          <div class="flex flex-col gap-0.5">
-            <span class="font-bold text-xl text-brand-900">3 anos</span>
-            <span class="text-xs text-brand-700 font-medium leading-tight">De experiência</span>
-          </div>
-          <div class="w-px h-8 bg-brand-200" aria-hidden="true"></div>
-          <div class="flex flex-col gap-0.5">
-            <span class="font-bold text-xl text-brand-900">Online</span>
-            <span class="text-xs text-brand-700 font-medium leading-tight">e Presencial</span>
-          </div>
-        </div>
+        <p class="hero-proof border-t border-white/20 mt-5 pt-4 text-brand-100 text-sm leading-relaxed">
+          <strong class="font-semibold text-white">Mais de 200 pacientes</strong> atendidos
+          <span class="px-1.5 text-brand-300" aria-hidden="true">·</span>
+          <strong class="font-semibold text-white">3 anos</strong> de experiência
+        </p>
       </div>
 
-      <!-- Hero Photo -->
-      <div class="flex-shrink-0 flex justify-center section-animate w-full lg:w-auto" style="animation-delay:0.15s">
-        <div class="relative w-full max-w-[340px] lg:max-w-[372px]">
-          <!-- Decorative bg blob -->
-          <div class="absolute -inset-4 bg-gradient-to-br from-brand-100 to-brand-200 rounded-[72px] -z-10" aria-hidden="true"></div>
-          <div class="border-4 border-brand-800 rounded-[64px] overflow-hidden shadow-2xl w-full aspect-[372/558]">
-            <img src="assets/hero-photo.png" alt="Luísa Geovanna, Nutricionista" class="w-full h-full object-cover" fetchpriority="high" width="372" height="558" />
-          </div>
-        </div>
+      <div class="hero-portrait">
+        <img src="assets/hero-photo.png" alt="Retrato de Luísa Geovanna, nutricionista"
+             width="1066" height="1600" fetchpriority="high" />
       </div>
-
     </div>
   </section>
 
 
   <!-- ===================== SOBRE ===================== -->
-  <section id="sobre" class="bg-brand-100 py-24">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+  <section id="sobre" class="bg-brand-100 py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
 
       <!-- Sobre Photo -->
-      <div class="flex-shrink-0 flex justify-center section-animate w-full lg:w-auto">
+      <div class="flex-shrink-0 flex justify-center w-full lg:w-auto">
         <div class="relative w-full max-w-[280px] lg:max-w-[320px]">
-          <div class="absolute -inset-4 bg-gradient-to-br from-brand-200 to-brand-300/40 rounded-[72px] -z-10" aria-hidden="true"></div>
-          <div class="border-4 border-brand-800 rounded-[64px] overflow-hidden shadow-xl w-full aspect-[320/480]">
-            <img src="assets/sobre-photo.png" alt="Luísa Geovanna" class="w-full h-full object-cover" loading="lazy" decoding="async" width="320" height="480" />
+          <div class="absolute inset-0 translate-x-2 translate-y-2 bg-brand-200 rounded-[2rem]" aria-hidden="true"></div>
+          <div class="relative border border-brand-700/25 rounded-[2rem] overflow-hidden w-full aspect-[320/480]">
+            <img src="assets/sobre-photo.png" alt="Luísa Geovanna" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1066" height="1600" />
           </div>
         </div>
       </div>
 
       <!-- Sobre Content -->
-      <div class="flex-1 max-w-xl section-animate" style="animation-delay:0.1s">
-        <p class="text-xs font-bold tracking-[0.12em] uppercase text-brand-700 mb-3">Sobre mim</p>
-        <h2 class="font-bold text-3xl sm:text-4xl leading-[1.2] text-brand-900 mb-5">
+      <div class="flex-1 max-w-xl">
+        <h2 class="section-title font-serif font-semibold text-4xl sm:text-5xl leading-none text-brand-900 mb-5">
           Cuidado com base em ciência e escuta
         </h2>
         <p class="text-brand-800 text-lg leading-relaxed mb-4">
@@ -363,31 +433,29 @@
 
 
   <!-- ===================== SERVIÇOS ===================== -->
-  <section id="servicos" class="bg-white py-24">
+  <section id="servicos" class="bg-white py-14 sm:py-20">
     <div class="max-w-6xl mx-auto px-6">
 
       <!-- Section Header -->
-      <div class="mb-10 section-animate">
-        <p class="text-xs font-bold tracking-[0.12em] uppercase text-brand-700 mb-3">O que ofereço</p>
-        <h2 class="font-bold text-3xl sm:text-4xl leading-[1.2] text-brand-900 mb-3">Serviços pensados para você</h2>
+      <div class="mb-10">
+        <h2 class="section-title font-serif font-semibold text-4xl sm:text-5xl leading-none text-brand-900 mb-3">Serviços pensados para você</h2>
         <p class="text-brand-800 text-base leading-relaxed">Cada atendimento é adaptado à sua realidade e necessidades.</p>
       </div>
 
       <!-- Services List -->
-      <div class="stagger-children">
+      <div class="border-b border-brand-200">
 
         <!-- Serviço 01 -->
-        <div class="border-t border-brand-200 py-8 flex flex-col sm:flex-row gap-8 items-start group hover:bg-brand-50 -mx-6 px-6 rounded-xl transition-colors duration-200">
-          <div class="flex flex-col gap-1.5 sm:w-64 flex-shrink-0">
-            <span class="text-xs font-semibold tracking-[0.08em] text-brand-700">01</span>
+        <div class="border-t border-brand-200 py-6 grid gap-3 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-8">
+          <div>
             <h3 class="font-bold text-2xl text-brand-900 leading-tight">Consulta Individual</h3>
           </div>
-          <div class="flex-1 sm:max-w-sm">
-            <p class="text-brand-700 text-base leading-relaxed">
+          <div class="max-w-prose">
+            <p class="text-brand-800 text-base leading-relaxed">
               Avaliação completa do seu histórico alimentar, exames e objetivos para criar um plano nutricional totalmente personalizado.
             </p>
           </div>
-          <div class="flex-1 sm:max-w-xs">
+          <div class="max-w-prose">
             <p class="text-xs font-semibold text-brand-900 mb-1.5 uppercase tracking-wide">Benefício</p>
             <p class="text-brand-800 text-base leading-relaxed">
               Um plano nutricional feito para você, com metas claras e ações práticas.
@@ -396,17 +464,16 @@
         </div>
 
         <!-- Serviço 02 -->
-        <div class="border-t border-brand-200 py-8 flex flex-col sm:flex-row gap-8 items-start group hover:bg-brand-50 -mx-6 px-6 rounded-xl transition-colors duration-200">
-          <div class="flex flex-col gap-1.5 sm:w-64 flex-shrink-0">
-            <span class="text-xs font-semibold tracking-[0.08em] text-brand-700">02</span>
+        <div class="border-t border-brand-200 py-6 grid gap-3 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-8">
+          <div>
             <h3 class="font-bold text-2xl text-brand-900 leading-tight">Acompanhamento Nutricional</h3>
           </div>
-          <div class="flex-1 sm:max-w-sm">
-            <p class="text-brand-700 text-base leading-relaxed">
+          <div class="max-w-prose">
+            <p class="text-brand-800 text-base leading-relaxed">
               Retornos periódicos para ajustar o plano alimentar conforme sua evolução, garantindo resultados duradouros.
             </p>
           </div>
-          <div class="flex-1 sm:max-w-xs">
+          <div class="max-w-prose">
             <p class="text-xs font-semibold text-brand-900 mb-1.5 uppercase tracking-wide">Benefício</p>
             <p class="text-brand-800 text-base leading-relaxed">
               Acompanhamento contínuo para manter o foco e ajustar o plano conforme você avança.
@@ -415,17 +482,16 @@
         </div>
 
         <!-- Serviço 03 -->
-        <div class="border-t border-b border-brand-200 py-8 flex flex-col sm:flex-row gap-8 items-start group hover:bg-brand-50 -mx-6 px-6 rounded-xl transition-colors duration-200">
-          <div class="flex flex-col gap-1.5 sm:w-64 flex-shrink-0">
-            <span class="text-xs font-semibold tracking-[0.08em] text-brand-700">03</span>
+        <div class="border-t border-brand-200 py-6 grid gap-3 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-8">
+          <div>
             <h3 class="font-bold text-2xl text-brand-900 leading-tight">Nutrição Esportiva</h3>
           </div>
-          <div class="flex-1 sm:max-w-sm">
-            <p class="text-brand-700 text-base leading-relaxed">
+          <div class="max-w-prose">
+            <p class="text-brand-800 text-base leading-relaxed">
               Estratégias nutricionais para melhorar seu desempenho, recuperação muscular e composição corporal.
             </p>
           </div>
-          <div class="flex-1 sm:max-w-xs">
+          <div class="max-w-prose">
             <p class="text-xs font-semibold text-brand-900 mb-1.5 uppercase tracking-wide">Benefício</p>
             <p class="text-brand-800 text-base leading-relaxed">
               Alimentação estratégica para treino, recuperação e performance sustentável.
@@ -439,14 +505,13 @@
 
 
   <!-- ===================== FAQ ===================== -->
-  <section id="faq" class="bg-gradient-to-b from-brand-100 to-white py-24">
+  <section id="faq" class="bg-gradient-to-b from-brand-100 to-white py-14 sm:py-20">
     <div class="max-w-3xl mx-auto px-6">
 
       <!-- FAQ Header -->
-      <div class="text-center mb-12 section-animate">
-        <p class="text-xs font-bold tracking-[0.12em] uppercase text-brand-700 mb-3">Dúvidas Frequentes</p>
-        <h2 class="font-bold text-3xl sm:text-4xl leading-[1.2] text-brand-900 mb-4">
-          Perguntas & Respostas
+      <div class="text-center mb-12">
+        <h2 class="section-title font-serif font-semibold text-4xl sm:text-5xl leading-none text-brand-900 mb-4">
+          Dúvidas frequentes
         </h2>
         <p class="text-brand-800 text-base leading-relaxed max-w-lg mx-auto">
           Tudo o que você precisa saber antes de iniciar seu acompanhamento nutricional.
@@ -454,17 +519,11 @@
       </div>
 
       <!-- Accordion FAQ -->
-      <div class="flex flex-col gap-3 stagger-children" id="faq-accordion">
+      <div class="flex flex-col gap-3" id="faq-accordion">
 
         <!-- Item 1 -->
-        <div class="bg-white border border-brand-200 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-          <button
-            id="faq-btn-1"
-            class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded-2xl group"
-            onclick="toggleFaq(this)"
-            aria-expanded="false"
-            aria-controls="faq-ans-1"
-          >
+        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
             <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
               Como funciona a consulta e o planejamento nutricional?
             </span>
@@ -473,28 +532,18 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
               </svg>
             </span>
-          </button>
-          <div id="faq-ans-1" role="region" aria-labelledby="faq-btn-1" class="accordion-content">
-            <div class="accordion-inner">
-              <div class="px-6 pb-5 pt-0">
-                <div class="w-full h-px bg-brand-100 mb-4"></div>
-                <p class="text-brand-800 text-sm leading-relaxed">
-                  O atendimento é 100% individualizado. Na primeira consulta, avaliamos sua rotina, exames laboratoriais, histórico de saúde, preferências alimentares e objetivos. Com base nisso, monto uma estratégia prática e adaptada ao seu dia a dia, sem restrições desnecessárias ou fórmulas prontas.
-                </p>
-              </div>
-            </div>
+          </summary>
+          <div class="px-4 sm:px-6 pb-5">
+            <div class="w-full h-px bg-brand-100 mb-4"></div>
+            <p class="text-brand-800 text-sm leading-relaxed">
+              O atendimento é 100% individualizado. Na primeira consulta, avaliamos sua rotina, exames laboratoriais, histórico de saúde, preferências alimentares e objetivos. Com base nisso, monto uma estratégia prática e adaptada ao seu dia a dia, sem restrições desnecessárias ou fórmulas prontas.
+            </p>
           </div>
-        </div>
+        </details>
 
         <!-- Item 2 -->
-        <div class="bg-white border border-brand-200 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-          <button
-            id="faq-btn-2"
-            class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded-2xl group"
-            onclick="toggleFaq(this)"
-            aria-expanded="false"
-            aria-controls="faq-ans-2"
-          >
+        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
             <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
               Vou precisar passar fome ou cortar tudo o que gosto?
             </span>
@@ -503,28 +552,18 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
               </svg>
             </span>
-          </button>
-          <div id="faq-ans-2" role="region" aria-labelledby="faq-btn-2" class="accordion-content">
-            <div class="accordion-inner">
-              <div class="px-6 pb-5 pt-0">
-                <div class="w-full h-px bg-brand-100 mb-4"></div>
-                <p class="text-brand-800 text-sm leading-relaxed">
-                  De jeito nenhum! O objetivo é construir um plano sustentável a longo prazo. Trabalhamos com flexibilidade, encaixando os alimentos que você ama dentro da sua estratégia para que você alcance seus resultados sem sofrimento ou efeito sanfona.
-                </p>
-              </div>
-            </div>
+          </summary>
+          <div class="px-4 sm:px-6 pb-5">
+            <div class="w-full h-px bg-brand-100 mb-4"></div>
+            <p class="text-brand-800 text-sm leading-relaxed">
+              De jeito nenhum! O objetivo é construir um plano sustentável a longo prazo. Trabalhamos com flexibilidade, encaixando os alimentos que você ama dentro da sua estratégia para que você alcance seus resultados sem sofrimento ou efeito sanfona.
+            </p>
           </div>
-        </div>
+        </details>
 
         <!-- Item 3 -->
-        <div class="bg-white border border-brand-200 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-          <button
-            id="faq-btn-3"
-            class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded-2xl group"
-            onclick="toggleFaq(this)"
-            aria-expanded="false"
-            aria-controls="faq-ans-3"
-          >
+        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
             <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
               Como funciona o suporte entre as consultas?
             </span>
@@ -533,28 +572,18 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
               </svg>
             </span>
-          </button>
-          <div id="faq-ans-3" role="region" aria-labelledby="faq-btn-3" class="accordion-content">
-            <div class="accordion-inner">
-              <div class="px-6 pb-5 pt-0">
-                <div class="w-full h-px bg-brand-100 mb-4"></div>
-                <p class="text-brand-800 text-sm leading-relaxed">
-                  Você não estará sozinho(a) durante o processo. Ofereço suporte direto para tirar dúvidas sobre substituições de alimentos, ajustes na rotina e orientações diárias para garantir que você se mantenha firme no objetivo.
-                </p>
-              </div>
-            </div>
+          </summary>
+          <div class="px-4 sm:px-6 pb-5">
+            <div class="w-full h-px bg-brand-100 mb-4"></div>
+            <p class="text-brand-800 text-sm leading-relaxed">
+              Você não estará sozinho(a) durante o processo. Ofereço suporte direto para tirar dúvidas sobre substituições de alimentos, ajustes na rotina e orientações diárias para garantir que você se mantenha firme no objetivo.
+            </p>
           </div>
-        </div>
+        </details>
 
         <!-- Item 4 -->
-        <div class="bg-white border border-brand-200 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-          <button
-            id="faq-btn-4"
-            class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded-2xl group"
-            onclick="toggleFaq(this)"
-            aria-expanded="false"
-            aria-controls="faq-ans-4"
-          >
+        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
             <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
               O atendimento é apenas presencial ou online também?
             </span>
@@ -563,28 +592,18 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
               </svg>
             </span>
-          </button>
-          <div id="faq-ans-4" role="region" aria-labelledby="faq-btn-4" class="accordion-content">
-            <div class="accordion-inner">
-              <div class="px-6 pb-5 pt-0">
-                <div class="w-full h-px bg-brand-100 mb-4"></div>
-                <p class="text-brand-800 text-sm leading-relaxed">
-                  Realizo tanto atendimentos presenciais (em Anápolis, GO) quanto consultas online. Ambas as modalidades contam com a mesma qualidade, análise detalhada de exames, entrega de plano alimentar e suporte completo.
-                </p>
-              </div>
-            </div>
+          </summary>
+          <div class="px-4 sm:px-6 pb-5">
+            <div class="w-full h-px bg-brand-100 mb-4"></div>
+            <p class="text-brand-800 text-sm leading-relaxed">
+              Realizo tanto atendimentos presenciais (em Anápolis, GO) quanto consultas online. Ambas as modalidades contam com a mesma qualidade, análise detalhada de exames, entrega de plano alimentar e suporte completo.
+            </p>
           </div>
-        </div>
+        </details>
 
         <!-- Item 5 -->
-        <div class="bg-white border border-brand-200 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-          <button
-            id="faq-btn-5"
-            class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded-2xl group"
-            onclick="toggleFaq(this)"
-            aria-expanded="false"
-            aria-controls="faq-ans-5"
-          >
+        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
             <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
               Em quanto tempo consigo ver os primeiros resultados?
             </span>
@@ -593,28 +612,18 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
               </svg>
             </span>
-          </button>
-          <div id="faq-ans-5" role="region" aria-labelledby="faq-btn-5" class="accordion-content">
-            <div class="accordion-inner">
-              <div class="px-6 pb-5 pt-0">
-                <div class="w-full h-px bg-brand-100 mb-4"></div>
-                <p class="text-brand-800 text-sm leading-relaxed">
-                  Os primeiros resultados costumam aparecer logo nas primeiras semanas, como melhora na disposição, redução do inchaço e melhor digestão. Mudanças de composição corporal mais sólidas variam conforme o metabolismo e a adesão individual ao plano.
-                </p>
-              </div>
-            </div>
+          </summary>
+          <div class="px-4 sm:px-6 pb-5">
+            <div class="w-full h-px bg-brand-100 mb-4"></div>
+            <p class="text-brand-800 text-sm leading-relaxed">
+              Os primeiros resultados costumam aparecer logo nas primeiras semanas, como melhora na disposição, redução do inchaço e melhor digestão. Mudanças de composição corporal mais sólidas variam conforme o metabolismo e a adesão individual ao plano.
+            </p>
           </div>
-        </div>
+        </details>
 
         <!-- Item 6 -->
-        <div class="bg-white border border-brand-200 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-          <button
-            id="faq-btn-6"
-            class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 rounded-2xl group"
-            onclick="toggleFaq(this)"
-            aria-expanded="false"
-            aria-controls="faq-ans-6"
-          >
+        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
+          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
             <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
               Você trabalha com nutrição esportiva para atletas?
             </span>
@@ -623,26 +632,22 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
               </svg>
             </span>
-          </button>
-          <div id="faq-ans-6" role="region" aria-labelledby="faq-btn-6" class="accordion-content">
-            <div class="accordion-inner">
-              <div class="px-6 pb-5 pt-0">
-                <div class="w-full h-px bg-brand-100 mb-4"></div>
-                <p class="text-brand-800 text-sm leading-relaxed">
-                  Sim! Ofereço acompanhamento especializado em nutrição esportiva, com estratégias voltadas para melhorar seu desempenho, otimizar a recuperação muscular e promover uma composição corporal saudável — seja você um atleta ou praticante de atividade física regular.
-                </p>
-              </div>
-            </div>
+          </summary>
+          <div class="px-4 sm:px-6 pb-5">
+            <div class="w-full h-px bg-brand-100 mb-4"></div>
+            <p class="text-brand-800 text-sm leading-relaxed">
+              Sim! Ofereço acompanhamento especializado em nutrição esportiva, com estratégias voltadas para melhorar seu desempenho, otimizar a recuperação muscular e promover uma composição corporal saudável — seja você um atleta ou praticante de atividade física regular.
+            </p>
           </div>
-        </div>
+        </details>
 
       </div>
 
       <!-- FAQ CTA -->
-      <div class="mt-10 text-center section-animate">
+      <div class="mt-10 text-center">
         <p class="text-brand-800 text-sm mb-4">Ainda tem dúvidas? Fala comigo direto no WhatsApp!</p>
         <a href="https://wa.me/5562992717766" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2.5 bg-wa text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wa focus-visible:ring-offset-2 transition-all duration-200">
+           class="inline-flex items-center gap-2.5 wa-action text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 transition-all duration-200">
           <img src="assets/icon-whatsapp.svg" alt="" class="w-4 h-4" />
           Enviar mensagem
         </a>
@@ -653,18 +658,22 @@
 
 
   <!-- ===================== CONTATO ===================== -->
-  <section id="contato" class="bg-brand-100 py-24">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row gap-16 items-start">
+  <section id="contato" class="bg-brand-100 py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row gap-8 lg:gap-16 items-start">
 
       <!-- Contact Info -->
-      <div class="flex-1 max-w-sm section-animate">
-        <p class="text-xs font-bold tracking-[0.12em] uppercase text-brand-700 mb-3">Entre em contato</p>
-        <h2 class="font-bold text-3xl sm:text-4xl leading-[1.2] text-brand-900 mb-4">
-          Pronto para começar sua jornada?
+      <div class="flex-1 max-w-sm">
+        <h2 class="section-title font-serif font-semibold text-4xl sm:text-5xl leading-none text-brand-900 mb-4">
+          Agende sua consulta
         </h2>
         <p class="text-brand-800 text-base leading-relaxed mb-8">
-          Preencha o formulário e você será redirecionado ao WhatsApp com sua mensagem pronta. Respondo em até 24 horas.
+          Respondo em até 24 horas pelo WhatsApp.
         </p>
+
+        <a href="https://wa.me/5562992717766" target="_blank" rel="noopener"
+           class="inline-flex min-h-11 items-center mb-5 text-sm font-semibold text-brand-800 underline underline-offset-4">
+          Abrir conversa no WhatsApp
+        </a>
 
         <!-- Contact Details -->
         <div class="flex flex-col gap-4">
@@ -690,18 +699,9 @@
       </div>
 
       <!-- Contact Form -->
-      <div class="flex-1 max-w-lg w-full section-animate" style="animation-delay:0.1s">
-        <div class="bg-white rounded-2xl shadow-xl p-8 border border-brand-200/80">
+      <div id="contact-form-panel" class="flex-1 max-w-lg w-full" hidden>
+        <div class="bg-white rounded-2xl p-5 sm:p-8 border border-brand-200">
           <form id="contact-form" novalidate>
-
-            <!-- Error message container (accessible inline banner) -->
-            <div id="form-error" role="alert" aria-live="polite" class="hidden mb-5 py-2 px-3 bg-red-50 text-red-800 text-sm flex items-center gap-2 rounded">
-              <svg class="w-4 h-4 flex-shrink-0 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" stroke-width="2"/>
-                <path stroke-linecap="round" stroke-width="2" d="M12 8v4m0 4h.01"/>
-              </svg>
-              <span id="form-error-text">Por favor, preencha os campos obrigatórios.</span>
-            </div>
 
             <div class="flex flex-col gap-5">
               <!-- Nome -->
@@ -714,11 +714,12 @@
                   type="text"
                   id="nome"
                   name="nome"
+                  autocomplete="name"
                   placeholder="Seu nome completo"
                   required
-                  aria-required="true"
-                  class="w-full px-4 py-3 rounded-xl border border-brand-300 bg-white text-brand-900 text-sm placeholder:text-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200 hover:border-brand-400"
+                  class="w-full px-4 py-3 rounded-xl border border-brand-600 bg-white text-brand-900 text-base placeholder:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200"
                 />
+                <p id="nome-error" class="field-error text-sm text-red-800" aria-live="polite"></p>
               </div>
 
               <!-- Telefone -->
@@ -731,50 +732,37 @@
                   type="tel"
                   id="telefone"
                   name="telefone"
-                  placeholder="(00) 00000-0000"
+                  autocomplete="tel"
+                  placeholder="(62) 99999-9999"
                   required
-                  aria-required="true"
-                  class="w-full px-4 py-3 rounded-xl border border-brand-300 bg-white text-brand-900 text-sm placeholder:text-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200 hover:border-brand-400"
+                  class="w-full px-4 py-3 rounded-xl border border-brand-600 bg-white text-brand-900 text-base placeholder:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200"
                 />
-              </div>
-
-              <!-- Email -->
-              <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-brand-900" for="email">
-                  E-mail <span class="text-brand-600 text-xs font-normal">(opcional)</span>
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="seu@email.com"
-                  class="w-full px-4 py-3 rounded-xl border border-brand-300 bg-white text-brand-900 text-sm placeholder:text-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200 hover:border-brand-400"
-                />
+                <p id="telefone-error" class="field-error text-sm text-red-800" aria-live="polite"></p>
               </div>
 
               <!-- Mensagem -->
               <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-brand-900" for="mensagem">Mensagem</label>
+                <label class="text-sm font-semibold text-brand-900" for="mensagem">Mensagem <span class="text-brand-700 font-normal">(opcional)</span></label>
                 <textarea
                   id="mensagem"
                   name="mensagem"
                   rows="4"
-                  placeholder="Conte um pouco sobre seus objetivos..."
-                  class="w-full px-4 py-3 rounded-xl border border-brand-300 bg-white text-brand-900 text-sm placeholder:text-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200 hover:border-brand-400 resize-none"
+                  placeholder="Ex.: Gostaria de agendar uma consulta online."
+                  class="w-full px-4 py-3 rounded-xl border border-brand-600 bg-white text-brand-900 text-base placeholder:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200 resize-none"
                 ></textarea>
               </div>
 
               <!-- Submit Button -->
               <button
                 type="submit"
-                class="w-full flex items-center justify-center gap-2.5 bg-wa text-white font-semibold text-base py-4 rounded-xl shadow-md hover:shadow-lg hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wa focus-visible:ring-offset-2 transition-all duration-200 mt-1"
+                class="w-full flex items-center justify-center gap-2.5 wa-action text-white font-semibold text-base py-4 rounded-xl shadow-md hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 transition-all duration-200 mt-1"
               >
                 <img src="assets/icon-whatsapp.svg" alt="" class="w-5 h-5" aria-hidden="true" />
-                Enviar via WhatsApp
+                Continuar no WhatsApp
               </button>
 
               <p class="text-brand-700 text-xs text-center">
-                Ao enviar, você será redirecionado ao WhatsApp com sua mensagem pronta.
+                Confira e envie a mensagem pelo WhatsApp.
               </p>
             </div>
 
@@ -786,238 +774,168 @@
   </section>
 
 
+  </main>
+
   <!-- ===================== FOOTER ===================== -->
-  <footer class="bg-brand-950 py-16">
-    <div class="max-w-6xl mx-auto px-6">
+  <footer class="site-footer pt-10 pb-20 md:py-12">
+    <div class="max-w-6xl mx-auto px-6 text-brand-100/85">
 
       <!-- Footer Content -->
-      <div class="flex flex-wrap gap-10 justify-between mb-12">
+      <div class="grid gap-7 md:grid-cols-[1.2fr_0.7fr_1fr] md:gap-10">
 
         <!-- Brand Column -->
-        <div class="flex flex-col gap-4 min-w-[200px]">
-          <div class="flex items-center gap-2">
-            
-            <span class="font-semibold text-white text-sm">Luísa Geovanna Nutricionista</span>
-          </div>
-          <p class="text-brand-300 text-sm leading-relaxed max-w-[220px]">
+        <div>
+          <p class="font-semibold text-brand-50 text-sm">Luísa Geovanna Nutricionista</p>
+          <p class="mt-2 text-sm leading-relaxed max-w-[30ch]">
             Nutrição personalizada para uma vida mais saudável e equilibrada.
           </p>
           <!-- Social Links (44x44px touch targets) -->
-          <div class="flex items-center gap-3 mt-1">
-            <a href="https://instagram.com/luisageovanna.nutri" target="_blank" rel="noopener" aria-label="Instagram da Luísa Geovanna" class="w-11 h-11 bg-brand-900 rounded-lg flex items-center justify-center hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors duration-200">
+          <div class="flex items-center gap-2 mt-4">
+            <a href="https://instagram.com/luisageovanna.nutri" target="_blank" rel="noopener" aria-label="Instagram da Luísa Geovanna" class="w-11 h-11 rounded-full border border-brand-100/20 flex items-center justify-center hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 transition-colors duration-200">
               <img src="assets/icon-instagram.svg" alt="" class="w-[18px] h-[18px]" />
             </a>
-            <a href="mailto:nutriluisageovanna@icloud.com" aria-label="Enviar e-mail para Luísa Geovanna" class="w-11 h-11 bg-brand-900 rounded-lg flex items-center justify-center hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors duration-200">
+            <a href="mailto:nutriluisageovanna@icloud.com" aria-label="Enviar e-mail para Luísa Geovanna" class="w-11 h-11 rounded-full border border-brand-100/20 flex items-center justify-center hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 transition-colors duration-200">
               <img src="assets/icon-footer-email.svg" alt="" class="w-[18px] h-[18px]" />
             </a>
-            <a href="tel:+5562992717766" aria-label="Ligar para o consultório" class="w-11 h-11 bg-brand-900 rounded-lg flex items-center justify-center hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors duration-200">
+            <a href="tel:+5562992717766" aria-label="Ligar para o consultório" class="w-11 h-11 rounded-full border border-brand-100/20 flex items-center justify-center hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 transition-colors duration-200">
               <img src="assets/icone-telefone.svg" alt="" class="w-[18px] h-[18px]" />
             </a>
           </div>
         </div>
 
         <!-- Navigation Column -->
-        <nav class="flex flex-col gap-3" aria-label="Navegação secundária no rodapé">
-          <p class="text-white font-semibold text-sm mb-1">Navegação</p>
-          <a href="#inicio"   class="text-brand-300 text-sm hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300 rounded py-0.5 transition-colors duration-200">Início</a>
-          <a href="#sobre"    class="text-brand-300 text-sm hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300 rounded py-0.5 transition-colors duration-200">Sobre</a>
-          <a href="#servicos" class="text-brand-300 text-sm hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300 rounded py-0.5 transition-colors duration-200">Serviços</a>
-          <a href="#faq"      class="text-brand-300 text-sm hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300 rounded py-0.5 transition-colors duration-200">Dúvidas</a>
-          <a href="#contato"  class="text-brand-300 text-sm hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300 rounded py-0.5 transition-colors duration-200">Contato</a>
+        <nav aria-label="Navegação secundária no rodapé">
+          <p class="text-brand-50 font-semibold text-sm mb-1">Navegação</p>
+          <ul class="flex flex-wrap gap-x-4 md:flex-col md:items-start">
+            <li><a href="#inicio" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Início</a></li>
+            <li><a href="#sobre" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Sobre</a></li>
+            <li><a href="#servicos" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Serviços</a></li>
+            <li><a href="#faq" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Dúvidas</a></li>
+            <li><a href="#contato" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Contato</a></li>
+          </ul>
         </nav>
 
         <!-- Contact Column -->
-        <div class="flex flex-col gap-3">
-          <p class="text-white font-semibold text-sm mb-1">Contato</p>
+        <div class="flex flex-col gap-2">
+          <p class="text-brand-50 font-semibold text-sm mb-1">Contato</p>
           <div class="flex items-center gap-2">
             <img src="assets/icon-footer-phone.svg" alt="" class="w-3.5 h-3.5" aria-hidden="true" />
-            <a href="tel:+5562992717766" class="text-brand-300 hover:text-white text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300 rounded transition-colors">(62) 99271-7766</a>
+            <a href="tel:+5562992717766" class="text-sm py-1 hover:underline underline-offset-4">(62) 99271-7766</a>
           </div>
           <div class="flex items-center gap-2">
             <img src="assets/icon-footer-email.svg" alt="" class="w-3.5 h-3.5" aria-hidden="true" />
-            <a href="mailto:nutriluisageovanna@icloud.com" class="text-brand-300 hover:text-white text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300 rounded transition-colors">nutriluisageovanna@icloud.com</a>
+            <a href="mailto:nutriluisageovanna@icloud.com" class="text-sm py-1 break-all hover:underline underline-offset-4">nutriluisageovanna@icloud.com</a>
           </div>
           <div class="flex items-center gap-2">
             <img src="assets/icon-crn.svg" alt="" class="w-3.5 h-3.5" aria-hidden="true" />
-            <span class="text-brand-300 text-sm">CRN: 25149</span>
+            <span class="text-sm">CRN: 25149</span>
           </div>
         </div>
 
       </div>
 
       <!-- Footer Bottom -->
-      <div class="border-t border-brand-900 pt-6 flex flex-row items-center justify-center gap-3">
-  <p class="text-brand-400 text-xs">
-    © 2026 Luísa Geovanna. Todos os direitos reservados.
-  </p>
-
-  <span class="text-brand-400 text-xs">|</span>
-
-  <p class="text-brand-300 text-xs font-medium">
-    Desenvolvido por Torry.
-  </p>
-</div>
+      <div class="mt-7 border-t border-brand-100/15 pt-4 flex flex-wrap justify-between gap-x-5 gap-y-2 text-xs text-brand-100/75">
+        <p>© 2026 Luísa Geovanna. Todos os direitos reservados.</p>
+        <p>Desenvolvido por Torry.</p>
+      </div>
+    </div>
   </footer>
 
 
   <!-- ===================== FLOATING WHATSAPP ===================== -->
-  <a href="https://wa.me/5562992717766" target="_blank" rel="noopener" aria-label="WhatsApp"
-     class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-wa rounded-full flex items-center justify-center shadow-[0_10px_20px_rgba(37,211,102,0.35)] hover:shadow-[0_14px_28px_rgba(37,211,102,0.45)] hover:scale-105 active:scale-95 transition-all duration-200">
-    <img src="assets/icon-whatsapp-float.svg" alt="WhatsApp" class="w-7 h-7" />
+  <a id="floating-whatsapp" href="https://wa.me/5562992717766" target="_blank" rel="noopener" aria-label="Falar com Luísa no WhatsApp"
+     class="floating-whatsapp wa-action fixed z-50 w-12 h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all duration-200">
+    <img src="assets/icon-whatsapp-float.svg" alt="" class="w-6 h-6" />
   </a>
 
 
   <!-- ===================== SCRIPTS ===================== -->
   <script>
-    /* ---- Mobile Menu ---- */
-    const hamburger    = document.getElementById('hamburger');
-    const mobileMenu   = document.getElementById('mobile-menu');
-    const hamOpen      = document.getElementById('ham-open');
-    const hamClose     = document.getElementById('ham-close');
-    let menuOpen = false;
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
 
-    hamburger.addEventListener('click', () => {
-      menuOpen = !menuOpen;
-      hamburger.setAttribute('aria-expanded', String(menuOpen));
-      hamburger.setAttribute('aria-label', menuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-      mobileMenu.classList.toggle('open', menuOpen);
-      hamOpen.classList.toggle('hidden', menuOpen);
-      hamClose.classList.toggle('hidden', !menuOpen);
+    function setMobileMenu(open) {
+      mobileMenu.inert = !open;
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    }
+
+    hamburger.hidden = false;
+    hamburger.classList.add('flex');
+    hamburger.addEventListener('click', () => setMobileMenu(mobileMenu.inert));
+    mobileMenu.addEventListener('click', event => {
+      if (event.target.closest('a')) setMobileMenu(false);
     });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !mobileMenu.inert) {
+        setMobileMenu(false);
+        hamburger.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setMobileMenu(false));
 
-    function closeMobileMenu() {
-      menuOpen = false;
-      hamburger.setAttribute('aria-expanded', 'false');
-      hamburger.setAttribute('aria-label', 'Abrir menu de navegação');
-      mobileMenu.classList.remove('open');
-      hamOpen.classList.remove('hidden');
-      hamClose.classList.add('hidden');
-    }
-
-    /* ---- Header shadow on scroll + transparência progressiva ---- */
     const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      header.classList.toggle('shadow-md', y > 8);
-      if (y > 320) {
-        header.classList.add('scrolled-far');
-        header.classList.remove('scrolled-mid');
-      } else if (y > 80) {
-        header.classList.add('scrolled-mid');
-        header.classList.remove('scrolled-far');
-      } else {
-        header.classList.remove('scrolled-mid', 'scrolled-far');
-      }
-    }, { passive: true });
+    function updateHeader() {
+      header.classList.toggle('hero-scrolled', window.scrollY > 24);
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
 
-
-    /* ---- FAQ Accordion ---- */
-    function toggleFaq(btn) {
-      const card    = btn.closest('div.overflow-hidden');
-      const content = card.querySelector('.accordion-content');
-      const chevron = btn.querySelector('.chevron-icon');
-      const isOpen  = content.classList.contains('open');
-
-      // Close all
-      document.querySelectorAll('#faq-accordion .accordion-content').forEach(c => c.classList.remove('open'));
-      document.querySelectorAll('#faq-accordion .chevron-icon').forEach(c => c.classList.remove('rotated'));
-      document.querySelectorAll('#faq-accordion button[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
-
-      // If it was closed, open it
-      if (!isOpen) {
-        content.classList.add('open');
-        chevron.classList.add('rotated');
-        btn.setAttribute('aria-expanded', 'true');
-      }
+    if ('IntersectionObserver' in window) {
+      const floatingWhatsapp = document.getElementById('floating-whatsapp');
+      const contactObserver = new IntersectionObserver(([entry]) => {
+        floatingWhatsapp.hidden = entry.isIntersecting;
+      }, { rootMargin: '-15% 0px -15% 0px' });
+      contactObserver.observe(document.getElementById('contato'));
     }
 
-
-    /* ---- Scroll-triggered animations ---- */
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!prefersReducedMotion) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-      document.querySelectorAll('.section-animate, .stagger-children').forEach(el => observer.observe(el));
-
-      // Trigger hero immediately
-      setTimeout(() => {
-        document.querySelectorAll('#inicio .section-animate').forEach(el => el.classList.add('visible'));
-      }, 100);
-    } else {
-      document.querySelectorAll('.section-animate, .stagger-children').forEach(el => el.classList.add('visible'));
-    }
-
-
-    /* ---- WhatsApp Form Submit (Acessível, sem alert bloqueante) ---- */
-    const contactForm   = document.getElementById('contact-form');
-    const formError     = document.getElementById('form-error');
-    const formErrorText = document.getElementById('form-error-text');
-    const inputNome     = document.getElementById('nome');
+    const contactForm = document.getElementById('contact-form');
+    const inputNome = document.getElementById('nome');
     const inputTelefone = document.getElementById('telefone');
 
-    // Limpar estados de erro ao digitar
+    function setFieldError(input, message) {
+      const error = document.getElementById(`${input.id}-error`);
+      error.textContent = message;
+      input.toggleAttribute('data-invalid', Boolean(message));
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', error.id);
+      } else {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      }
+    }
+
     [inputNome, inputTelefone].forEach(input => {
       input.addEventListener('input', () => {
-        input.removeAttribute('aria-invalid');
-        input.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
-        if (!inputNome.value.trim() && !inputTelefone.value.trim()) {
-          formError.classList.add('hidden');
-        }
+        if (input.hasAttribute('aria-invalid')) setFieldError(input, '');
       });
     });
 
-    contactForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const nome     = inputNome.value.trim();
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const nome = inputNome.value.trim();
       const telefone = inputTelefone.value.trim();
       const mensagem = document.getElementById('mensagem').value.trim();
+      const phoneDigits = telefone.replace(/\D/g, '');
+      const validPhone = /^\+?[0-9().\s-]+$/.test(telefone) &&
+        (telefone.startsWith('+') ? phoneDigits.length >= 7 && phoneDigits.length <= 15 : /^\d{10,11}$/.test(phoneDigits));
 
-      let hasError = false;
-
-      if (!nome) {
-        inputNome.setAttribute('aria-invalid', 'true');
-        inputNome.classList.add('border-red-500', 'ring-1', 'ring-red-500');
-        hasError = true;
-      }
-
-      if (!telefone) {
-        inputTelefone.setAttribute('aria-invalid', 'true');
-        inputTelefone.classList.add('border-red-500', 'ring-1', 'ring-red-500');
-        hasError = true;
-      }
-
-      if (hasError) {
-        formErrorText.textContent = 'Por favor, preencha os campos obrigatórios destacadas acima (Nome e Telefone/WhatsApp).';
-        formError.classList.remove('hidden');
-        (nome ? inputTelefone : inputNome).focus();
+      setFieldError(inputNome, nome ? '' : 'Informe seu nome.');
+      setFieldError(inputTelefone, validPhone ? '' : 'Informe um telefone com DDD. Para números do exterior, inclua + e o código do país.');
+      const invalidField = contactForm.querySelector('[aria-invalid="true"]');
+      if (invalidField) {
+        invalidField.focus();
         return;
       }
 
-      formError.classList.add('hidden');
-      const msg = `Olá, Luísa! Me chamo ${nome}${telefone ? ` e meu telefone é ${telefone}` : ''}.${mensagem ? ` ${mensagem}` : ' Gostaria de agendar uma consulta.'}`;
-      const url = `https://wa.me/5562992717766?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const texto = `Olá, Luísa! Me chamo ${nome} e meu telefone é ${telefone}. ${mensagem || 'Gostaria de agendar uma consulta.'}`;
+      const url = `https://wa.me/5562992717766?text=${encodeURIComponent(texto)}`;
+      window.location.assign(url);
     });
 
-
-    /* ---- Phone mask ---- */
-    inputTelefone.addEventListener('input', function() {
-      let v = this.value.replace(/\D/g, '');
-      if (v.length <= 10) {
-        v = v.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
-      } else {
-        v = v.replace(/^(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
-      }
-      this.value = v;
-    });
+    document.getElementById('contact-form-panel').hidden = false;
   </script>
 
 </body>
