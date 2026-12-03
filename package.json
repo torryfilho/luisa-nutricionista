@@ -1,0 +1,19 @@
+{
+  "name": "luisa-nutricionista",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de Luísa Geovanna Nutricionista",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/tailwind.css -o ./assets/styles.css --minify",
+    "watch:css": "tailwindcss -i ./assets/tailwind.css -o ./assets/styles.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/torryfilho/luisa-nutricionista.git"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

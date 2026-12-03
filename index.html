@@ -5,42 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luísa Geovanna — Nutricionista</title>
   <meta name="description" content="Cuidado nutricional individualizado para você alcançar mais saúde, equilíbrio e qualidade de vida.">
+  <link rel="icon" href="assets/lu-sa-geovanna-icon-color.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#261810">
 
-  <!-- Google Fonts: Plus Jakarta Sans + Cormorant Garamond -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- Compartilhamento em redes e mensageiros -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Luísa Geovanna Nutricionista">
+  <meta property="og:title" content="Luísa Geovanna — Nutricionista em Anápolis">
+  <meta property="og:description" content="Cuidado nutricional individualizado, online e presencial em Anápolis, GO. Agende sua consulta pelo WhatsApp.">
+  <meta property="og:image" content="assets/hero-photo.png">
+  <meta property="og:image:alt" content="Luísa Geovanna, nutricionista">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Imagem principal (LCP) -->
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="assets/hero-photo-640.webp 640w, assets/hero-photo-1066.webp 1066w"
+        imagesizes="(min-width: 1024px) 26rem, 23rem" fetchpriority="high">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-          },
-          colors: {
-            brand: {
-              50:  '#fff8f1',
-              100: '#fdeee4',
-              200: '#fad6bc',
-              300: '#f8b067',
-              400: '#dd953f',
-              500: '#be7f35',
-              600: '#a06b2b',
-              700: '#855822',
-              800: '#6d471a',
-              900: '#4e3210',
-              950: '#2c1a06',
-            },
-          },
-        }
-      }
-    }
-  </script>
+  <!-- CSS compilado (Tailwind + fontes locais) -->
+  <link rel="stylesheet" href="assets/styles.css">
 
   <style>
     /* Browser surface craft: selection, caret, scroll-behavior */
@@ -50,8 +34,11 @@
     }
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 1rem);
       caret-color: #855822;
     }
+
+    picture { display: contents; }
 
     #hero-title {
       font-size: clamp(2.65rem, 6vw, 5.5rem);
@@ -136,6 +123,7 @@
     }
 
     #header .header-bar { height: var(--header-height); }
+
     #header:has(#hamburger[aria-expanded="true"]) { background-color: var(--espresso); }
     #header.hero-scrolled:has(#hamburger[aria-expanded="true"]) { background-color: #fffdfa; }
 
@@ -159,12 +147,13 @@
       visibility: hidden;
       opacity: 0;
       transform: translateY(-0.375rem);
-      transition: opacity var(--menu-motion), transform var(--menu-motion), visibility var(--menu-motion);
+      transition: opacity var(--menu-motion), transform var(--menu-motion), visibility 0s linear var(--menu-motion);
     }
     #mobile-menu:not([inert]) {
       visibility: visible;
       opacity: 1;
       transform: translateY(0);
+      transition: opacity var(--menu-motion), transform var(--menu-motion), visibility 0s;
     }
 
     #inicio {
@@ -323,7 +312,7 @@
       </a>
 
       <!-- Mobile Hamburger -->
-      <button id="hamburger" type="button" hidden class="lg:hidden w-11 h-11 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
+      <button id="hamburger" type="button" class="lg:hidden flex w-11 h-11 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path class="menu-line menu-line-top" stroke-linecap="round" stroke-width="2" d="M4 6h16"/>
           <path class="menu-line menu-line-middle" stroke-linecap="round" stroke-width="2" d="M4 12h16"/>
@@ -378,8 +367,13 @@
       </div>
 
       <div class="hero-portrait">
-        <img src="assets/hero-photo.png" alt="Retrato de Luísa Geovanna, nutricionista"
-             width="1066" height="1600" fetchpriority="high" />
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/hero-photo-640.webp 640w, assets/hero-photo-1066.webp 1066w"
+                  sizes="(min-width: 1024px) 26rem, 23rem" />
+          <img src="assets/hero-photo.png" alt="Retrato de Luísa Geovanna, nutricionista"
+               width="1066" height="1600" fetchpriority="high" />
+        </picture>
       </div>
     </div>
   </section>
@@ -394,7 +388,12 @@
         <div class="relative w-full max-w-[280px] lg:max-w-[320px]">
           <div class="absolute inset-0 translate-x-2 translate-y-2 bg-brand-200 rounded-[2rem]" aria-hidden="true"></div>
           <div class="relative border border-brand-700/25 rounded-[2rem] overflow-hidden w-full aspect-[320/480]">
-            <img src="assets/sobre-photo.png" alt="Luísa Geovanna" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1066" height="1600" />
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/sobre-photo-640.webp 640w, assets/sobre-photo-1066.webp 1066w"
+                      sizes="(min-width: 1024px) 320px, 280px" />
+              <img src="assets/sobre-photo.png" alt="Luísa Geovanna sorrindo, nutricionista" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1066" height="1600" />
+            </picture>
           </div>
         </div>
       </div>
@@ -405,7 +404,7 @@
           Cuidado com base em ciência e escuta
         </h2>
         <p class="text-brand-800 text-lg leading-relaxed mb-4">
-          Sou nutricionista formada pela Unievangélica, com 2 anos de experiência em âmbito hospitalar. Acredito que uma boa alimentação vai além das restrições: é sobre entender seu corpo, sua rotina e seus objetivos.
+          Sou nutricionista formada pela Unievangélica, com 3 anos de atuação e 2 anos deles em nutrição hospitalar. Acredito que uma boa alimentação vai além das restrições: é sobre entender seu corpo, sua rotina e seus objetivos.
         </p>
         <p class="text-brand-800 text-lg leading-relaxed mb-8">
           Atendo de forma humanizada, criando planos alimentares personalizados e realistas para cada paciente.
@@ -699,7 +698,7 @@
       </div>
 
       <!-- Contact Form -->
-      <div id="contact-form-panel" class="flex-1 max-w-lg w-full" hidden>
+      <div id="contact-form-panel" class="flex-1 max-w-lg w-full">
         <div class="bg-white rounded-2xl p-5 sm:p-8 border border-brand-200">
           <form id="contact-form" novalidate>
 
@@ -763,6 +762,9 @@
 
               <p class="text-brand-700 text-xs text-center">
                 Confira e envie a mensagem pelo WhatsApp.
+              </p>
+              <p class="text-brand-700 text-xs text-center">
+                Seus dados são usados apenas para responder ao seu contato.
               </p>
             </div>
 
@@ -854,28 +856,48 @@
   <script>
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
+    const header = document.getElementById('header');
 
-    function setMobileMenu(open) {
+    function setMobileMenu(open, options = {}) {
       mobileMenu.inert = !open;
       hamburger.setAttribute('aria-expanded', String(open));
       hamburger.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+      if (open && options.focusFirst) {
+        void mobileMenu.offsetHeight;
+        const firstLink = mobileMenu.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+      if (!open && options.returnFocus) hamburger.focus();
     }
 
-    hamburger.hidden = false;
-    hamburger.classList.add('flex');
-    hamburger.addEventListener('click', () => setMobileMenu(mobileMenu.inert));
+    hamburger.addEventListener('click', () => setMobileMenu(mobileMenu.inert, { focusFirst: true }));
     mobileMenu.addEventListener('click', event => {
       if (event.target.closest('a')) setMobileMenu(false);
     });
+    document.addEventListener('click', event => {
+      if (!mobileMenu.inert && !header.contains(event.target)) setMobileMenu(false);
+    });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !mobileMenu.inert) {
-        setMobileMenu(false);
-        hamburger.focus();
+      if (mobileMenu.inert) return;
+      if (event.key === 'Escape') {
+        setMobileMenu(false, { returnFocus: true });
+      }
+      if (event.key === 'Tab') {
+        const links = [...mobileMenu.querySelectorAll('a')];
+        if (!links.length) return;
+        const first = links[0];
+        const last = links[links.length - 1];
+        if (event.shiftKey && document.activeElement === hamburger) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          hamburger.focus();
+        }
       }
     });
     window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setMobileMenu(false));
 
-    const header = document.getElementById('header');
     function updateHeader() {
       header.classList.toggle('hero-scrolled', window.scrollY > 24);
     }
@@ -896,18 +918,21 @@
 
     function setFieldError(input, message) {
       const error = document.getElementById(`${input.id}-error`);
+      const baseDescribedby = input.dataset.describedby ?? '';
       error.textContent = message;
       input.toggleAttribute('data-invalid', Boolean(message));
       if (message) {
         input.setAttribute('aria-invalid', 'true');
-        input.setAttribute('aria-describedby', error.id);
+        input.setAttribute('aria-describedby', [baseDescribedby, error.id].filter(Boolean).join(' '));
       } else {
         input.removeAttribute('aria-invalid');
-        input.removeAttribute('aria-describedby');
+        if (baseDescribedby) input.setAttribute('aria-describedby', baseDescribedby);
+        else input.removeAttribute('aria-describedby');
       }
     }
 
     [inputNome, inputTelefone].forEach(input => {
+      input.dataset.describedby = input.getAttribute('aria-describedby') || '';
       input.addEventListener('input', () => {
         if (input.hasAttribute('aria-invalid')) setFieldError(input, '');
       });
@@ -932,10 +957,10 @@
 
       const texto = `Olá, Luísa! Me chamo ${nome} e meu telefone é ${telefone}. ${mensagem || 'Gostaria de agendar uma consulta.'}`;
       const url = `https://wa.me/5562992717766?text=${encodeURIComponent(texto)}`;
-      window.location.assign(url);
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      else window.location.assign(url);
     });
-
-    document.getElementById('contact-form-panel').hidden = false;
   </script>
 
 </body>
