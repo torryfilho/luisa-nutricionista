@@ -2,132 +2,105 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luísa Geovanna — Nutricionista</title>
-  <meta name="description" content="Cuidado nutricional individualizado para você alcançar mais saúde, equilíbrio e qualidade de vida.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Luísa Geovanna — Nutricionista em Anápolis e online</title>
+  <meta name="description" content="Nutricionista em Anápolis (GO) e online. Plano alimentar individualizado, sem dietas punitivas, com suporte pelo WhatsApp entre as consultas. CRN 25149.">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="icon" href="assets/lu-sa-geovanna-icon-color.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#261810">
+  <meta name="theme-color" content="#fff8f1">
 
   <!-- Compartilhamento em redes e mensageiros -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Luísa Geovanna Nutricionista">
-  <meta property="og:title" content="Luísa Geovanna — Nutricionista em Anápolis">
-  <meta property="og:description" content="Cuidado nutricional individualizado, online e presencial em Anápolis, GO. Agende sua consulta pelo WhatsApp.">
+  <meta property="og:title" content="Luísa Geovanna — Nutricionista em Anápolis e online">
+  <meta property="og:description" content="Plano alimentar que cabe na sua rotina. Consultas online e presenciais em Anápolis, GO. Agende pelo WhatsApp.">
   <meta property="og:image" content="assets/hero-photo.png">
   <meta property="og:image:alt" content="Luísa Geovanna, nutricionista">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Dados estruturados para o Google (somente informações confirmadas) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dietitian",
+    "name": "Luísa Geovanna — Nutricionista",
+    "description": "Atendimento nutricional individualizado, online e presencial em Anápolis, GO.",
+    "telephone": "+55 62 99271-7766",
+    "email": "nutriluisageovanna@icloud.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Anápolis", "addressRegion": "GO", "addressCountry": "BR" },
+    "areaServed": "BR",
+    "sameAs": ["https://instagram.com/luisageovanna.nutri"]
+  }
+  </script>
+
   <!-- Imagem principal (LCP) -->
   <link rel="preload" as="image" type="image/webp"
         imagesrcset="assets/hero-photo-640.webp 640w, assets/hero-photo-1066.webp 1066w"
-        imagesizes="(min-width: 1024px) 26rem, 23rem" fetchpriority="high">
+        imagesizes="(min-width: 1024px) 30rem, 88vw" fetchpriority="high">
 
   <!-- CSS compilado (Tailwind + fontes locais) -->
   <link rel="stylesheet" href="assets/styles.css">
 
   <style>
-    /* Browser surface craft: selection, caret, scroll-behavior */
-    ::selection {
-      background-color: #fad6bc;
-      color: #2c1a06;
-    }
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-height) + 1rem);
-      caret-color: #855822;
-    }
-
-    picture { display: contents; }
-
-    #hero-title {
-      font-size: clamp(2.65rem, 6vw, 5.5rem);
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      text-wrap: balance;
-    }
-    #hero-title em {
-      color: #efc29e;
-      font-style: normal;
-    }
-
-    /* Logo Horizontal: nítida e clara no hero escuro, cores originais no scroll claro */
-    #header .header-logo {
-      filter: brightness(0) invert(1);
-      transition: filter 0.4s ease, opacity 0.3s ease;
-    }
-    #header.hero-scrolled .header-logo {
-      filter: none;
-    }
-
-    /* Header: starts transparent over dark hero, becomes white/warm on scroll */
-    #header {
-      background-color: transparent;
-      border-bottom-color: transparent;
-      transition: background-color 0.45s ease, backdrop-filter 0.45s ease,
-                  border-color 0.45s ease, box-shadow 0.3s ease;
-    }
-    #header.hero-scrolled {
-      background-color: rgba(255, 253, 250, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom-color: rgba(250, 214, 188, 0.5);
-      box-shadow: 0 1px 20px rgba(78, 50, 16, 0.08);
-    }
-    /* Nav links: white on dark hero, dark when scrolled */
-    #header .nav-link {
-      color: rgba(255,255,255,0.9);
-    }
-    #header.hero-scrolled .nav-link {
-      color: #4e3210;
-    }
-    #header .nav-link:hover { color: #fff; }
-    #header.hero-scrolled .nav-link:hover { color: #855822; }
-    #header .nav-link::after { background-color: rgba(255,255,255,0.7); }
-    #header.hero-scrolled .nav-link::after { background-color: #855822; }
-    /* Hamburger icon */
-    #hamburger { color: rgba(255,255,255,0.9); }
-    #header.hero-scrolled #hamburger { color: #4e3210; }
-    /* CTA button: outlined on dark, filled on light */
-    #header .header-cta {
-      background-color: rgba(255,255,255,0.1);
-      border: 1.5px solid rgba(255,255,255,0.5);
-      color: #fff;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    #header .header-cta:hover {
-      background-color: rgba(255,255,255,0.2);
-      border-color: #fff;
-    }
-    #header.hero-scrolled .header-cta {
-      background-color: #855822;
-      border-color: #855822;
-      color: #fff;
-    }
-    #header.hero-scrolled .header-cta:hover {
-      background-color: #6d471a;
-      border-color: #6d471a;
-    }
-
     :root {
-      --header-height: 72px;
+      --header-height: 64px;
       --espresso: #261810;
-      --menu-motion: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      --leite: #fff8f1;
+      --pessego: #fdeee4;
+      --caramelo: #855822;
       --whatsapp-action: #146541;
       --whatsapp-hover: #0d5133;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
+    @media (min-width: 1024px) { :root { --header-height: 76px; } }
+    @media (min-width: 768px) { .hero-photo { max-width: none; } }
 
+    ::selection { background-color: #fad6bc; color: #2c1a06; }
     html {
-      scroll-padding-top: calc(var(--header-height) + 1rem);
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 0.75rem);
+      caret-color: var(--caramelo);
     }
+    body { background-color: var(--leite); }
+    picture { display: contents; }
 
-    #header .header-bar { height: var(--header-height); }
+    /* ---------- Tipografia de destaque ---------- */
+    .display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      font-variant-numeric: lining-nums;
+      text-wrap: balance;
+    }
+    #hero-title {
+      font-size: clamp(2.9rem, 8.4vw, 5.9rem);
+      line-height: 0.95;
+    }
+    .section-title {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1;
+    }
+    .lede { text-wrap: pretty; }
 
-    #header:has(#hamburger[aria-expanded="true"]) { background-color: var(--espresso); }
-    #header.hero-scrolled:has(#hamburger[aria-expanded="true"]) { background-color: #fffdfa; }
+    /* ---------- Header ---------- */
+    #header {
+      height: var(--header-height);
+      background-color: rgba(255, 248, 241, 0.86);
+      backdrop-filter: blur(14px) saturate(1.4);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      transition: box-shadow 0.3s ease;
+    }
+    #header.is-scrolled { box-shadow: 0 1px 0 rgba(133, 88, 34, 0.14), 0 8px 24px -16px rgba(78, 50, 16, 0.35); }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.35rem; height: 1.5px;
+      background: currentColor; transform: scaleX(0); transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .nav-link:hover::after, .nav-link[aria-current="true"]::after { transform: scaleX(1); }
 
-    .menu-line { transition: transform var(--menu-motion), opacity var(--menu-motion); }
+    .menu-line { transition: transform 0.22s var(--ease-out), opacity 0.22s var(--ease-out); }
     .menu-line-top { transform-origin: 12px 6px; }
     .menu-line-middle { transform-origin: 12px 12px; }
     .menu-line-bottom { transform-origin: 12px 18px; }
@@ -136,184 +109,254 @@
     #hamburger[aria-expanded="true"] .menu-line-bottom { transform: translateY(-6px) rotate(-45deg); }
 
     #mobile-menu {
-      position: absolute;
-      inset: 100% 0 auto;
-      max-height: calc(100vh - var(--header-height));
-      max-height: calc(100dvh - var(--header-height));
+      position: fixed;
+      inset: var(--header-height) 0 0;
+      background-color: var(--leite);
       overflow-y: auto;
       overscroll-behavior: contain;
-      background-color: var(--espresso);
-      box-shadow: 0 12px 24px #1b120d38;
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(-0.375rem);
-      transition: opacity var(--menu-motion), transform var(--menu-motion), visibility 0s linear var(--menu-motion);
+      visibility: hidden; opacity: 0; transform: translateY(-0.5rem);
+      transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out), visibility 0s linear 0.22s;
     }
     #mobile-menu:not([inert]) {
-      visibility: visible;
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity var(--menu-motion), transform var(--menu-motion), visibility 0s;
+      visibility: visible; opacity: 1; transform: none;
+      transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out), visibility 0s;
     }
+    body:has(#hamburger[aria-expanded="true"]) { overflow: hidden; }
 
-    #inicio {
-      background: radial-gradient(ellipse at 76% 48%, #42291d, var(--espresso) 58%, #1b120d);
-    }
-
-    .site-footer {
-      background-color: var(--espresso);
-      color: #fdeee4;
-    }
-
-    .hero-layout {
-      display: grid;
-      align-items: center;
-      gap: clamp(1.75rem, 5vw, 5rem);
-      padding-top: calc(var(--header-height) + 2.25rem);
-      padding-bottom: clamp(2rem, 6vw, 5rem);
-    }
-
-    .hero-portrait {
-      width: min(100%, 23rem);
+    /* ---------- Hero ---------- */
+    .hero-photo {
+      position: relative;
+      width: min(100%, 30rem);
+      max-width: 22rem;
       aspect-ratio: 4 / 5;
       justify-self: center;
-      overflow: hidden;
-      border: 1px solid #dcb08b66;
-      border-radius: 48% 48% 1.25rem 1.25rem / 31% 31% 1.25rem 1.25rem;
-      background-color: #3d281c;
+    }
+    .hero-photo::before {
+      /* Bloco caramelo deslocado atrás do retrato: ecoa a moldura em arco da marca */
+      content: ""; position: absolute; inset: 1.25rem -0.75rem -0.75rem 1.25rem;
+      border-radius: 999px 999px 1.5rem 1.5rem;
+      background: #dd953f;
+    }
+    .hero-photo .frame {
+      position: relative; height: 100%; overflow: hidden;
+      border-radius: 999px 999px 1.5rem 1.5rem;
+      background: #3d281c;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+    .crn-seal {
+      position: absolute; left: -0.5rem; bottom: 2rem;
+      background: var(--espresso); color: #fdeee4;
+      border-radius: 1rem; padding: 0.7rem 1rem;
+      box-shadow: 0 18px 30px -18px rgba(38, 24, 16, 0.7);
     }
 
-    .hero-portrait img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 48%;
+    /* Entrada única do hero (o único movimento automático da página) */
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes reveal { from { clip-path: inset(100% 0 0 0 round 999px 999px 1.5rem 1.5rem); } to { clip-path: inset(0 0 0 0 round 999px 999px 1.5rem 1.5rem); } }
+    .hero-copy > * { animation: rise 0.7s var(--ease-out) both; }
+    .hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
+    .hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
+    .hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
+    .hero-copy > *:nth-child(5) { animation-delay: 0.24s; }
+    .hero-photo .frame { animation: reveal 1s var(--ease-out) 0.1s both; }
+
+    /* ---------- Como funciona ---------- */
+    .steps { counter-reset: step; }
+    .step { counter-increment: step; position: relative; }
+    .step-number::before {
+      content: counter(step);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600; font-size: 1.5rem; line-height: 1; font-variant-numeric: lining-nums;
+    }
+    @media (min-width: 1024px) {
+      .step:not(:last-child)::after {
+        /* linha que liga uma etapa à próxima */
+        content: ""; position: absolute; top: 1.5rem; left: 3.75rem; right: -1rem; height: 1px;
+        background: linear-gradient(90deg, rgba(250, 214, 188, 0.5), rgba(250, 214, 188, 0.12));
+      }
     }
 
-    .hero-proof { font-variant-numeric: tabular-nums; }
-    .section-title { text-wrap: balance; }
-    .wa-action {
-      background-color: var(--whatsapp-action);
-      color: #fff;
+    /* ---------- Botões ---------- */
+    .btn-wa {
+      background-color: var(--whatsapp-action); color: #fff;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
-    .wa-action:hover { background-color: var(--whatsapp-hover); }
-    .wa-action:focus-visible,
-    .floating-whatsapp:focus-visible {
-      outline: 2px solid var(--whatsapp-action);
-      outline-offset: 3px;
-      box-shadow: 0 0 0 3px white;
+    .btn-wa:hover { background-color: var(--whatsapp-hover); }
+    .btn-wa:active { transform: scale(0.98); }
+    .btn-wa:focus-visible, .sticky-cta:focus-visible {
+      outline: 2px solid var(--whatsapp-action); outline-offset: 3px; box-shadow: 0 0 0 3px #fff;
     }
+    :where(a, button, summary, input, textarea, label):focus-visible { outline: 2px solid var(--caramelo); outline-offset: 3px; }
 
-    .floating-whatsapp {
-      right: max(0.875rem, env(safe-area-inset-right));
-      bottom: max(0.875rem, env(safe-area-inset-bottom));
+    /* ---------- Serviços: cards entre as ilustrações ---------- */
+    .services-stage {
+      background:
+        radial-gradient(60rem 30rem at 85% 95%, rgba(248, 176, 103, 0.18), transparent 70%),
+        radial-gradient(50rem 28rem at 10% 10%, rgba(253, 238, 228, 0.9), transparent 70%);
     }
-    .floating-whatsapp[hidden] { display: none; }
-
-    .field-error:empty { display: none; }
-    #contact-form [data-invalid] { border-color: #991b1b; }
-
-    summary { list-style: none; cursor: pointer; }
-    summary::-webkit-details-marker { display: none; }
-    summary:focus-visible {
-      outline: 2px solid #855822;
-      outline-offset: -4px;
+    .services-intro { max-width: 36rem; }
+    .services-track { display: grid; gap: 1.25rem; }
+    .service-card {
+      position: relative;
+      padding: 1.75rem;
+      border-radius: 2rem;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(233, 201, 173, 0.7);
+      box-shadow: 0 30px 60px -45px rgba(78, 50, 16, 0.55);
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.3s ease;
     }
-    .chevron-icon { transition: transform 0.2s ease; }
-    details[open] .chevron-icon { transform: rotate(180deg); }
-
-    @media (max-width: 359px) {
-      #hero-title { font-size: 2.55rem; }
-      .hero-layout { padding-top: calc(var(--header-height) + 1.5rem); }
+    .service-card:hover { border-color: #dd953f; box-shadow: 0 36px 70px -40px rgba(78, 50, 16, 0.6); }
+    .service-card.is-featured {
+      background: linear-gradient(160deg, #fffaf4 0%, #fdeee4 100%);
+      border-color: #dd953f;
     }
+    .service-badge {
+      display: inline-flex; margin-bottom: 1rem; padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: var(--espresso); color: #fdeee4; font-size: 0.75rem; font-weight: 600;
+    }
+    .service-benefit {
+      padding-left: 1rem; border-left: 2px solid #f8b067;
+      font-size: 0.95rem; line-height: 1.6; color: #4e3210;
+    }
+    .service-link svg { transition: transform 0.2s var(--ease-out); }
+    .service-link:hover svg { transform: translateX(3px); }
+
+    .scroll-art {
+      position: absolute; z-index: 0; pointer-events: none; user-select: none;
+      filter: drop-shadow(0 30px 30px rgba(78, 50, 16, 0.22));
+      will-change: transform;
+    }
+    .art-basket { width: 13rem; top: 1rem; right: -3rem; }
+    .art-plate { width: 10rem; bottom: 1rem; right: -1.5rem; }
+    .services-stage { padding-bottom: 11rem; }
+    .services-stage .services-intro { padding-right: 7rem; }
+
+    /* Entrada dos cards ao rolar */
+    .js [data-reveal] { opacity: 0; translate: 0 2.5rem; transition: opacity 0.8s var(--ease-out), translate 0.9s var(--ease-out); }
+    .js [data-reveal].is-in { opacity: 1; translate: 0 0; }
 
     @media (min-width: 768px) {
-      .hero-layout {
-        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-        min-height: max(42rem, 100vh);
-        min-height: max(42rem, 100svh);
-      }
+      .services-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-c { grid-column: 1 / -1; max-width: 32rem; justify-self: center; }
+      .services-stage .services-intro { padding-right: 0; }
+      .art-basket { width: 17rem; top: 0.5rem; right: -2rem; }
+      .art-plate { width: 13rem; right: -2rem; bottom: 1rem; }
     }
-
     @media (min-width: 1024px) {
-      :root { --header-height: 80px; }
-      .hero-portrait { width: min(100%, 26rem); }
-      .floating-whatsapp {
-        right: max(1.5rem, env(safe-area-inset-right));
-        bottom: max(1.5rem, env(safe-area-inset-bottom));
+      .services-stage { padding-bottom: 8rem; }
+      .services-intro { margin-inline: auto; text-align: center; }
+      /* Cards em zigue-zague no centro, com a cesta à esquerda e o prato à direita */
+      .services-track {
+        max-width: 50rem; margin-inline: auto; gap: 1.25rem;
+        grid-template-columns: 1fr;
       }
+      .card-c { grid-column: auto; max-width: none; justify-self: stretch; }
+      .service-card { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 2rem; align-items: start; padding: 2rem 2.25rem; }
+      .service-card > * { grid-column: 2; }
+      .service-card > h3, .service-card > .service-badge { grid-column: 1; }
+      .service-card > h3 { grid-row: 1 / span 3; align-self: center; font-size: 2.5rem; }
+      .service-card.is-featured > .service-badge { grid-row: 1; align-self: end; justify-self: start; }
+      .service-card.is-featured > h3 { grid-row: 2 / span 3; align-self: start; }
+      .card-a { margin-right: 4rem; }
+      .card-b { margin-left: 4rem; }
+      .card-c { margin-right: 2rem; }
+      .art-basket { width: 22rem; top: 12rem; left: max(-4rem, calc(50% - 46rem)); right: auto; }
+      .art-plate { width: 19rem; bottom: 4rem; right: max(-2rem, calc(50% - 44rem)); left: auto; }
+    }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .art-basket { width: 15rem; left: -5rem; }
+      .art-plate { width: 14rem; right: -4rem; }
+    }
+    /* ---------- FAQ ---------- */
+    summary { list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    .faq-icon { transition: transform 0.25s var(--ease-out); }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    details::details-content { transition: content-visibility 0.25s allow-discrete, height 0.25s var(--ease-out); height: 0; overflow: clip; }
+    details[open]::details-content { height: auto; }
+    @supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } }
+
+    /* ---------- Formulário ---------- */
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice span {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 3rem; padding: 0.6rem 0.9rem; border-radius: 0.875rem;
+      border: 1.5px solid #e9c9ad; background: #fff; color: #4e3210;
+      font-weight: 600; font-size: 0.9rem; line-height: 1.2; cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .choice span:hover { border-color: var(--caramelo); }
+    .choice input:checked + span { background: var(--espresso); border-color: var(--espresso); color: #fff8f1; }
+    .choice input:focus-visible + span { outline: 2px solid var(--caramelo); outline-offset: 3px; }
+    .field {
+      width: 100%; padding: 0.8rem 1rem; border-radius: 0.875rem;
+      border: 1.5px solid #e9c9ad; background: #fff; color: #2c1a06; font-size: 1rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field::placeholder { color: #a06b2b; }
+    .field:focus { outline: none; border-color: var(--caramelo); box-shadow: 0 0 0 3px rgba(133, 88, 34, 0.18); }
+    .field[aria-invalid="true"] { border-color: #991b1b; }
+    .field-error:empty { display: none; }
+
+    /* ---------- CTA fixo ---------- */
+    .sticky-cta {
+      position: fixed; z-index: 40;
+      left: max(0.75rem, env(safe-area-inset-left));
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      transform: translateY(160%);
+      transition: transform 0.35s var(--ease-out);
+      box-shadow: 0 16px 32px -12px rgba(13, 81, 51, 0.55);
+    }
+    .sticky-cta.is-visible { transform: none; }
+    @media (min-width: 768px) {
+      .sticky-cta { left: auto; right: max(1.5rem, env(safe-area-inset-right)); bottom: max(1.5rem, env(safe-area-inset-bottom)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js [data-reveal] { opacity: 1; translate: none; }
     }
 
-    /* Print adaptation (clean document format for printing or PDF export) */
     @media print {
-      #header,
-      #mobile-menu,
-      .floating-whatsapp,
-      .field-error,
-      button[type="submit"] {
-        display: none !important;
-      }
-      body {
-        background: #fff !important;
-        color: #111 !important;
-      }
-      #inicio {
-        background: #fff !important;
-        color: #111 !important;
-        padding-top: 0 !important;
-      }
-      #inicio * {
-        color: #111 !important;
-      }
-      .hero-layout { min-height: 0; }
-      section {
-        padding-top: 2rem !important;
-        padding-bottom: 2rem !important;
-        page-break-inside: avoid;
-      }
-      details::details-content { content-visibility: visible; }
+      #header, #mobile-menu, .sticky-cta, .no-print { display: none !important; }
+      body, section { background: #fff !important; color: #111 !important; }
+      section * { color: #111 !important; }
+      section { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; break-inside: avoid; }
+      details::details-content { content-visibility: visible; height: auto; }
     }
   </style>
 </head>
 
-<body class="font-sans bg-white text-brand-900 antialiased">
+<body class="font-sans text-brand-950 antialiased">
 
   <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">
     Ir para o conteúdo
   </a>
 
   <!-- ===================== HEADER ===================== -->
-  <header id="header" class="fixed top-0 left-0 right-0 z-50 border-b transition-all">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 header-bar flex items-center justify-between">
-
-      <!-- Logo Horizontal -->
-      <a href="#inicio" class="flex items-center group select-none py-1">
-        <img src="assets/Logo-Horizontal.svg" alt="Luísa Geovanna Nutricionista" class="header-logo h-9 sm:h-10 md:h-11 w-auto max-w-[210px] sm:max-w-[260px] object-contain transition-all duration-300 group-hover:scale-[1.02]" />
+  <header id="header" class="fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
+      <a href="#inicio" class="shrink-0 py-1" aria-label="Luísa Geovanna Nutricionista, voltar ao início">
+        <img src="assets/Logo-Horizontal.svg" alt="" class="h-8 w-auto max-w-[190px] sm:h-9 lg:h-10 lg:max-w-[240px]" width="240" height="40" />
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-5" aria-label="Navegação principal">
-        <a href="#inicio"   class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Início</a>
-        <a href="#sobre"    class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Sobre</a>
-        <a href="#servicos" class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Serviços</a>
-        <a href="#faq"      class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Dúvidas</a>
-        <a href="#contato"  class="nav-link text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-1 after:right-1 after:h-[2px] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 rounded px-1">Contato</a>
+      <nav class="hidden items-center lg:flex" aria-label="Navegação principal">
+        <a href="#como-funciona" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-brand-900 hover:text-brand-700">Como funciona</a>
+        <a href="#servicos" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-brand-900 hover:text-brand-700">Atendimentos</a>
+        <a href="#sobre" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-brand-900 hover:text-brand-700">Sobre</a>
+        <a href="#faq" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-brand-900 hover:text-brand-700">Dúvidas</a>
       </nav>
 
-      <!-- CTA Button -->
-      <a href="#contato" class="header-cta hidden lg:inline-flex items-center gap-2 text-sm font-semibold px-[18px] py-[10px] rounded-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 transition-all duration-300">
+      <a href="#contato" class="hidden min-h-11 items-center rounded-full bg-brand-950 px-5 text-sm font-semibold text-brand-50 transition-colors hover:bg-brand-800 lg:inline-flex">
         Agendar consulta
       </a>
 
-      <!-- Mobile Hamburger -->
-      <button id="hamburger" type="button" class="lg:hidden flex w-11 h-11 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <button id="hamburger" type="button" class="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-brand-950 hover:bg-brand-100 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path class="menu-line menu-line-top" stroke-linecap="round" stroke-width="2" d="M4 6h16"/>
           <path class="menu-line menu-line-middle" stroke-linecap="round" stroke-width="2" d="M4 12h16"/>
           <path class="menu-line menu-line-bottom" stroke-linecap="round" stroke-width="2" d="M4 18h16"/>
@@ -321,523 +364,377 @@
       </button>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" inert class="lg:hidden border-t border-white/10">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1" aria-label="Navegação móvel">
-        <a href="#inicio"   class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Início</a>
-        <a href="#sobre"    class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Sobre</a>
-        <a href="#servicos" class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Serviços</a>
-        <a href="#faq"      class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Dúvidas</a>
-        <a href="#contato"  class="text-base font-medium text-white/80 py-3 px-2 rounded-lg hover:bg-white/10 hover:text-white active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors">Contato</a>
+    <div id="mobile-menu" inert class="lg:hidden">
+      <nav class="mx-auto flex max-w-6xl flex-col px-5 pb-8 pt-4" aria-label="Navegação no celular">
+        <a href="#como-funciona" class="display border-b border-brand-200 py-4 text-3xl text-brand-950">Como funciona</a>
+        <a href="#servicos" class="display border-b border-brand-200 py-4 text-3xl text-brand-950">Atendimentos</a>
+        <a href="#sobre" class="display border-b border-brand-200 py-4 text-3xl text-brand-950">Sobre a Luísa</a>
+        <a href="#faq" class="display border-b border-brand-200 py-4 text-3xl text-brand-950">Dúvidas</a>
+        <a href="https://wa.me/5562992717766?text=Ol%C3%A1%2C%20Lu%C3%ADsa!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"
+           class="btn-wa mt-8 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full px-6 text-base font-semibold">
+          <img src="assets/icon-whatsapp.svg" alt="" class="h-5 w-5" />
+          Agendar pelo WhatsApp
+        </a>
+        <p class="mt-4 text-center text-sm text-brand-800">Resposta em até 24 horas</p>
       </nav>
     </div>
   </header>
 
 
   <main id="conteudo" tabindex="-1">
+
   <!-- ===================== HERO ===================== -->
-  <section id="inicio" class="text-white">
-    <div class="hero-layout max-w-6xl mx-auto px-5 sm:px-6">
-      <div class="min-w-0">
-        <h1 id="hero-title" class="font-serif font-semibold mb-5">
-          Nutrição que <em>transforma</em> sua rotina.
+  <section id="inicio" class="overflow-hidden">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-[calc(var(--header-height)+2rem)] sm:px-6 md:grid-cols-[1.15fr_1fr] md:gap-10 md:pb-20 lg:min-h-[min(100svh,56rem)] lg:pt-[calc(var(--header-height)+3rem)]">
+
+      <div class="hero-copy min-w-0">
+        <h1 id="hero-title" class="display mb-6 text-brand-950">
+          Nutrição que cabe na sua vida real.
         </h1>
-        <p class="text-white/90 text-base lg:text-lg leading-relaxed mb-3 max-w-md">
-          Cuidado nutricional individualizado para você alcançar mais saúde, equilíbrio e qualidade de vida.
+
+        <p class="lede mb-8 max-w-[34rem] text-lg leading-relaxed text-brand-800 lg:text-xl">
+          Sou a Luísa Geovanna, nutricionista. Monto com você um plano alimentar possível de seguir, com comida de verdade e sem dietas punitivas, e acompanho de perto pelo WhatsApp entre as consultas.
         </p>
-        <p class="text-brand-200 text-sm font-medium mb-6">
-          Consultas online e presenciais em Anápolis, GO
-        </p>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href="https://wa.me/5562992717766" target="_blank" rel="noopener"
-             class="wa-action inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2.5 text-white font-semibold text-sm px-5 py-3 rounded-lg transition-colors">
-            <img src="assets/icon-whatsapp.svg" alt="" class="w-[18px] h-[18px]" />
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a id="hero-cta" href="https://wa.me/5562992717766?text=Ol%C3%A1%2C%20Lu%C3%ADsa!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"
+             class="btn-wa inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full px-7 text-base font-semibold">
+            <img src="assets/icon-whatsapp.svg" alt="" class="h-5 w-5" />
             Agendar pelo WhatsApp
           </a>
-          <a href="#servicos"
-             class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white">
-            Conhecer os serviços
+          <a href="#como-funciona" class="inline-flex min-h-14 items-center justify-center rounded-full border-[1.5px] border-brand-300 px-7 text-base font-semibold text-brand-900 transition-colors hover:border-brand-700 hover:bg-white">
+            Ver como funciona
           </a>
         </div>
-        <p class="hero-proof border-t border-white/20 mt-5 pt-4 text-brand-100 text-sm leading-relaxed">
-          <strong class="font-semibold text-white">Mais de 200 pacientes</strong> atendidos
-          <span class="px-1.5 text-brand-300" aria-hidden="true">·</span>
-          <strong class="font-semibold text-white">3 anos</strong> de experiência
+
+        <dl class="mt-10 grid max-w-[34rem] grid-cols-2 gap-x-6 gap-y-5 border-t border-brand-200 pt-6 sm:grid-cols-3">
+          <div>
+            <dt class="text-sm text-brand-800">Pacientes atendidos</dt>
+            <dd class="display text-3xl text-brand-950">+200</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-brand-800">Anos de experiência</dt>
+            <dd class="display text-3xl text-brand-950">3</dd>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <dt class="text-sm text-brand-800">Formação</dt>
+            <dd class="display text-3xl text-brand-950">Unievangélica</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-photo">
+        <div class="frame">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/hero-photo-640.webp 640w, assets/hero-photo-1066.webp 1066w"
+                    sizes="(min-width: 1024px) 30rem, 88vw" />
+            <img src="assets/hero-photo.png" alt="Retrato de Luísa Geovanna, nutricionista"
+                 width="1066" height="1600" fetchpriority="high" />
+          </picture>
+        </div>
+        <p class="crn-seal">
+          <span class="block text-xs text-brand-200">Nutricionista</span>
+          <span class="block text-sm font-semibold">CRN 25149</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== COMO FUNCIONA ===================== -->
+  <section id="como-funciona" class="bg-[var(--espresso)] py-16 text-brand-50 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <div class="mb-12 max-w-2xl">
+        <h2 class="display section-title mb-4">Da primeira conversa ao plano no seu prato</h2>
+        <p class="lede text-lg leading-relaxed text-brand-100/80">
+          Você sabe exatamente o que acontece em cada etapa. Nada de fórmula pronta: tudo parte da sua rotina.
         </p>
       </div>
 
-      <div class="hero-portrait">
-        <picture>
-          <source type="image/webp"
-                  srcset="assets/hero-photo-640.webp 640w, assets/hero-photo-1066.webp 1066w"
-                  sizes="(min-width: 1024px) 26rem, 23rem" />
-          <img src="assets/hero-photo.png" alt="Retrato de Luísa Geovanna, nutricionista"
-               width="1066" height="1600" fetchpriority="high" />
-        </picture>
+      <ol class="steps grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <li class="step">
+          <span class="step-number mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-300 text-brand-950" aria-hidden="true"></span>
+          <h3 class="mb-2 text-lg font-semibold text-white">Você me chama no WhatsApp</h3>
+          <p class="leading-relaxed text-brand-100/75">Tira suas dúvidas e escolhe se prefere consulta online ou presencial em Anápolis.</p>
+        </li>
+        <li class="step">
+          <span class="step-number mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-300 text-brand-950" aria-hidden="true"></span>
+          <h3 class="mb-2 text-lg font-semibold text-white">Primeira consulta</h3>
+          <p class="leading-relaxed text-brand-100/75">Conversamos sobre sua rotina, exames, histórico de saúde, preferências e objetivos.</p>
+        </li>
+        <li class="step">
+          <span class="step-number mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-300 text-brand-950" aria-hidden="true"></span>
+          <h3 class="mb-2 text-lg font-semibold text-white">Seu plano alimentar</h3>
+          <p class="leading-relaxed text-brand-100/75">Uma estratégia prática, com os alimentos de que você gosta e sem restrições desnecessárias.</p>
+        </li>
+        <li class="step">
+          <span class="step-number mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-300 text-brand-950" aria-hidden="true"></span>
+          <h3 class="mb-2 text-lg font-semibold text-white">Retornos e suporte</h3>
+          <p class="leading-relaxed text-brand-100/75">Ajustamos o plano conforme sua evolução, e você tira dúvidas comigo entre as consultas.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ===================== ATENDIMENTOS ===================== -->
+  <section id="servicos" class="services-stage relative overflow-hidden py-16 sm:py-24">
+    <!-- Ilustrações com movimento leve ao rolar (decorativas) -->
+    <img src="assets/cesta-legumes-480.webp" srcset="assets/cesta-legumes-480.webp 480w, assets/cesta-legumes-900.webp 900w"
+         sizes="(min-width: 1024px) 24rem, 13rem" alt="" aria-hidden="true" loading="lazy" decoding="async" width="900" height="900"
+         class="scroll-art art-basket" data-parallax="basket" />
+    <img src="assets/prato-saudavel.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="328" height="321"
+         class="scroll-art art-plate" data-parallax="plate" />
+
+    <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
+      <div class="services-intro mb-12 lg:mb-16">
+        <h2 class="display section-title mb-4 text-brand-950">Escolha o atendimento que faz sentido para você</h2>
+        <p class="lede text-lg leading-relaxed text-brand-800">
+          Todos podem ser online ou presenciais em Anápolis. Na dúvida, me chama que eu te ajudo a escolher.
+        </p>
+      </div>
+
+      <div class="services-track">
+        <article class="service-card card-a" data-reveal>
+          <h3 class="display mb-3 text-[2rem] leading-none text-brand-950">Consulta individual</h3>
+          <p class="mb-5 leading-relaxed text-brand-800">Avaliação completa do seu histórico alimentar, exames e objetivos para criar um plano nutricional totalmente personalizado.</p>
+          <p class="service-benefit mb-6"><strong class="font-semibold">Você sai com</strong> um plano feito para você, com metas claras e ações práticas.</p>
+          <a class="service-link inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-950" target="_blank" rel="noopener"
+             href="https://wa.me/5562992717766?text=Ol%C3%A1%2C%20Lu%C3%ADsa!%20Gostaria%20de%20saber%20mais%20sobre%20a%20consulta%20individual.">
+            Perguntar sobre a consulta
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m-5-5 5 5-5 5"/></svg>
+          </a>
+        </article>
+        <article class="service-card card-b is-featured" data-reveal>
+          <p class="service-badge">Com suporte entre consultas</p>
+          <h3 class="display mb-3 text-[2rem] leading-none text-brand-950">Acompanhamento nutricional</h3>
+          <p class="mb-5 leading-relaxed text-brand-800">Retornos periódicos para ajustar o plano alimentar conforme sua evolução, com suporte pelo WhatsApp entre as consultas.</p>
+          <p class="service-benefit mb-6"><strong class="font-semibold">Você ganha</strong> constância: alguém para manter o foco e ajustar o plano conforme você avança.</p>
+          <a class="service-link inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-950" target="_blank" rel="noopener"
+             href="https://wa.me/5562992717766?text=Ol%C3%A1%2C%20Lu%C3%ADsa!%20Gostaria%20de%20saber%20mais%20sobre%20o%20acompanhamento%20nutricional.">
+            Perguntar sobre o acompanhamento
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m-5-5 5 5-5 5"/></svg>
+          </a>
+        </article>
+        <article class="service-card card-c" data-reveal>
+          <h3 class="display mb-3 text-[2rem] leading-none text-brand-950">Nutrição esportiva</h3>
+          <p class="mb-5 leading-relaxed text-brand-800">Estratégias para melhorar seu desempenho, a recuperação muscular e a composição corporal, para atletas ou quem treina com regularidade.</p>
+          <p class="service-benefit mb-6"><strong class="font-semibold">Você treina</strong> com uma alimentação pensada para o treino, a recuperação e a performance.</p>
+          <a class="service-link inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-950" target="_blank" rel="noopener"
+             href="https://wa.me/5562992717766?text=Ol%C3%A1%2C%20Lu%C3%ADsa!%20Gostaria%20de%20saber%20mais%20sobre%20nutri%C3%A7%C3%A3o%20esportiva.">
+            Perguntar sobre nutrição esportiva
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m-5-5 5 5-5 5"/></svg>
+          </a>
+        </article>
       </div>
     </div>
   </section>
 
 
   <!-- ===================== SOBRE ===================== -->
-  <section id="sobre" class="bg-brand-100 py-14 sm:py-20">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-
-      <!-- Sobre Photo -->
-      <div class="flex-shrink-0 flex justify-center w-full lg:w-auto">
-        <div class="relative w-full max-w-[280px] lg:max-w-[320px]">
-          <div class="absolute inset-0 translate-x-2 translate-y-2 bg-brand-200 rounded-[2rem]" aria-hidden="true"></div>
-          <div class="relative border border-brand-700/25 rounded-[2rem] overflow-hidden w-full aspect-[320/480]">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/sobre-photo-640.webp 640w, assets/sobre-photo-1066.webp 1066w"
-                      sizes="(min-width: 1024px) 320px, 280px" />
-              <img src="assets/sobre-photo.png" alt="Luísa Geovanna sorrindo, nutricionista" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1066" height="1600" />
-            </picture>
-          </div>
+  <section id="sobre" class="bg-brand-100 py-16 sm:py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 md:grid-cols-[0.8fr_1fr] lg:gap-20">
+      <div class="mx-auto w-full max-w-[22rem]">
+        <div class="overflow-hidden rounded-[1.75rem] bg-brand-200">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/sobre-photo-640.webp 640w, assets/sobre-photo-1066.webp 1066w"
+                    sizes="(min-width: 768px) 22rem, 90vw" />
+            <img src="assets/sobre-photo.png" alt="Luísa Geovanna de jaleco, sentada ao lado de livros de nutrição"
+                 class="aspect-[4/5] w-full object-cover object-top" loading="lazy" decoding="async" width="1066" height="1600" />
+          </picture>
         </div>
       </div>
 
-      <!-- Sobre Content -->
-      <div class="flex-1 max-w-xl">
-        <h2 class="section-title font-serif font-semibold text-4xl sm:text-5xl leading-none text-brand-900 mb-5">
-          Cuidado com base em ciência e escuta
-        </h2>
-        <p class="text-brand-800 text-lg leading-relaxed mb-4">
-          Sou nutricionista formada pela Unievangélica, com 3 anos de atuação e 2 anos deles em nutrição hospitalar. Acredito que uma boa alimentação vai além das restrições: é sobre entender seu corpo, sua rotina e seus objetivos.
+      <div class="max-w-xl">
+        <h2 class="display section-title mb-6 text-brand-950">Ciência de hospital, conversa de gente</h2>
+        <p class="lede mb-4 text-lg leading-relaxed text-brand-800">
+          Sou nutricionista formada pela Unievangélica, com 3 anos de atuação, 2 deles em nutrição hospitalar. Essa base clínica me ensinou a olhar exames e histórico com cuidado.
         </p>
-        <p class="text-brand-800 text-lg leading-relaxed mb-8">
-          Atendo de forma humanizada, criando planos alimentares personalizados e realistas para cada paciente.
+        <p class="lede mb-8 text-lg leading-relaxed text-brand-800">
+          No consultório, uso isso para algo simples: entender seu corpo, sua rotina e seus objetivos, e criar um plano realista que você consiga seguir com prazer.
         </p>
 
-        <!-- Credentials -->
-        <div class="flex flex-col gap-3">
-          <div class="flex items-center gap-3">
-            <span class="flex-shrink-0 bg-brand-300 w-5 h-5 rounded-full flex items-center justify-center" aria-hidden="true">
-              <img src="assets/icon-check.svg" alt="" class="w-2.5 h-2.5" />
-            </span>
-            <p class="text-brand-800 text-sm leading-5">CRN: 25149 — Conselho Regional de Nutrição</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="flex-shrink-0 bg-brand-300 w-5 h-5 rounded-full flex items-center justify-center" aria-hidden="true">
-              <img src="assets/icon-check.svg" alt="" class="w-2.5 h-2.5" />
-            </span>
-            <p class="text-brand-800 text-sm leading-5">Atendimento online e presencial disponível</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ===================== SERVIÇOS ===================== -->
-  <section id="servicos" class="bg-white py-14 sm:py-20">
-    <div class="max-w-6xl mx-auto px-6">
-
-      <!-- Section Header -->
-      <div class="mb-10">
-        <h2 class="section-title font-serif font-semibold text-4xl sm:text-5xl leading-none text-brand-900 mb-3">Serviços pensados para você</h2>
-        <p class="text-brand-800 text-base leading-relaxed">Cada atendimento é adaptado à sua realidade e necessidades.</p>
-      </div>
-
-      <!-- Services List -->
-      <div class="border-b border-brand-200">
-
-        <!-- Serviço 01 -->
-        <div class="border-t border-brand-200 py-6 grid gap-3 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-8">
-          <div>
-            <h3 class="font-bold text-2xl text-brand-900 leading-tight">Consulta Individual</h3>
-          </div>
-          <div class="max-w-prose">
-            <p class="text-brand-800 text-base leading-relaxed">
-              Avaliação completa do seu histórico alimentar, exames e objetivos para criar um plano nutricional totalmente personalizado.
-            </p>
-          </div>
-          <div class="max-w-prose">
-            <p class="text-xs font-semibold text-brand-900 mb-1.5 uppercase tracking-wide">Benefício</p>
-            <p class="text-brand-800 text-base leading-relaxed">
-              Um plano nutricional feito para você, com metas claras e ações práticas.
-            </p>
-          </div>
-        </div>
-
-        <!-- Serviço 02 -->
-        <div class="border-t border-brand-200 py-6 grid gap-3 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-8">
-          <div>
-            <h3 class="font-bold text-2xl text-brand-900 leading-tight">Acompanhamento Nutricional</h3>
-          </div>
-          <div class="max-w-prose">
-            <p class="text-brand-800 text-base leading-relaxed">
-              Retornos periódicos para ajustar o plano alimentar conforme sua evolução, garantindo resultados duradouros.
-            </p>
-          </div>
-          <div class="max-w-prose">
-            <p class="text-xs font-semibold text-brand-900 mb-1.5 uppercase tracking-wide">Benefício</p>
-            <p class="text-brand-800 text-base leading-relaxed">
-              Acompanhamento contínuo para manter o foco e ajustar o plano conforme você avança.
-            </p>
-          </div>
-        </div>
-
-        <!-- Serviço 03 -->
-        <div class="border-t border-brand-200 py-6 grid gap-3 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-8">
-          <div>
-            <h3 class="font-bold text-2xl text-brand-900 leading-tight">Nutrição Esportiva</h3>
-          </div>
-          <div class="max-w-prose">
-            <p class="text-brand-800 text-base leading-relaxed">
-              Estratégias nutricionais para melhorar seu desempenho, recuperação muscular e composição corporal.
-            </p>
-          </div>
-          <div class="max-w-prose">
-            <p class="text-xs font-semibold text-brand-900 mb-1.5 uppercase tracking-wide">Benefício</p>
-            <p class="text-brand-800 text-base leading-relaxed">
-              Alimentação estratégica para treino, recuperação e performance sustentável.
-            </p>
-          </div>
-        </div>
-
+        <ul class="grid gap-3 sm:grid-cols-2">
+          <li class="rounded-2xl bg-white/70 p-4">
+            <span class="block text-sm text-brand-800">Registro profissional</span>
+            <span class="font-semibold text-brand-950">CRN 25149</span>
+          </li>
+          <li class="rounded-2xl bg-white/70 p-4">
+            <span class="block text-sm text-brand-800">Onde atendo</span>
+            <span class="font-semibold text-brand-950">Online e em Anápolis, GO</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
 
   <!-- ===================== FAQ ===================== -->
-  <section id="faq" class="bg-gradient-to-b from-brand-100 to-white py-14 sm:py-20">
-    <div class="max-w-3xl mx-auto px-6">
-
-      <!-- FAQ Header -->
-      <div class="text-center mb-12">
-        <h2 class="section-title font-serif font-semibold text-4xl sm:text-5xl leading-none text-brand-900 mb-4">
-          Dúvidas frequentes
-        </h2>
-        <p class="text-brand-800 text-base leading-relaxed max-w-lg mx-auto">
-          Tudo o que você precisa saber antes de iniciar seu acompanhamento nutricional.
+  <section id="faq" class="py-16 sm:py-24">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:self-start">
+        <h2 class="display section-title mb-4 text-brand-950">Dúvidas frequentes</h2>
+        <p class="lede mb-6 text-lg leading-relaxed text-brand-800">
+          O que as pessoas mais perguntam antes da primeira consulta.
         </p>
-      </div>
-
-      <!-- Accordion FAQ -->
-      <div class="flex flex-col gap-3" id="faq-accordion">
-
-        <!-- Item 1 -->
-        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
-          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
-            <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
-              Como funciona a consulta e o planejamento nutricional?
-            </span>
-            <span class="flex-shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center group-hover:bg-brand-200 transition-colors duration-200" aria-hidden="true">
-              <svg class="w-4 h-4 text-brand-700 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="px-4 sm:px-6 pb-5">
-            <div class="w-full h-px bg-brand-100 mb-4"></div>
-            <p class="text-brand-800 text-sm leading-relaxed">
-              O atendimento é 100% individualizado. Na primeira consulta, avaliamos sua rotina, exames laboratoriais, histórico de saúde, preferências alimentares e objetivos. Com base nisso, monto uma estratégia prática e adaptada ao seu dia a dia, sem restrições desnecessárias ou fórmulas prontas.
-            </p>
-          </div>
-        </details>
-
-        <!-- Item 2 -->
-        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
-          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
-            <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
-              Vou precisar passar fome ou cortar tudo o que gosto?
-            </span>
-            <span class="flex-shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center group-hover:bg-brand-200 transition-colors duration-200" aria-hidden="true">
-              <svg class="w-4 h-4 text-brand-700 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="px-4 sm:px-6 pb-5">
-            <div class="w-full h-px bg-brand-100 mb-4"></div>
-            <p class="text-brand-800 text-sm leading-relaxed">
-              De jeito nenhum! O objetivo é construir um plano sustentável a longo prazo. Trabalhamos com flexibilidade, encaixando os alimentos que você ama dentro da sua estratégia para que você alcance seus resultados sem sofrimento ou efeito sanfona.
-            </p>
-          </div>
-        </details>
-
-        <!-- Item 3 -->
-        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
-          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
-            <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
-              Como funciona o suporte entre as consultas?
-            </span>
-            <span class="flex-shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center group-hover:bg-brand-200 transition-colors duration-200" aria-hidden="true">
-              <svg class="w-4 h-4 text-brand-700 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="px-4 sm:px-6 pb-5">
-            <div class="w-full h-px bg-brand-100 mb-4"></div>
-            <p class="text-brand-800 text-sm leading-relaxed">
-              Você não estará sozinho(a) durante o processo. Ofereço suporte direto para tirar dúvidas sobre substituições de alimentos, ajustes na rotina e orientações diárias para garantir que você se mantenha firme no objetivo.
-            </p>
-          </div>
-        </details>
-
-        <!-- Item 4 -->
-        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
-          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
-            <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
-              O atendimento é apenas presencial ou online também?
-            </span>
-            <span class="flex-shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center group-hover:bg-brand-200 transition-colors duration-200" aria-hidden="true">
-              <svg class="w-4 h-4 text-brand-700 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="px-4 sm:px-6 pb-5">
-            <div class="w-full h-px bg-brand-100 mb-4"></div>
-            <p class="text-brand-800 text-sm leading-relaxed">
-              Realizo tanto atendimentos presenciais (em Anápolis, GO) quanto consultas online. Ambas as modalidades contam com a mesma qualidade, análise detalhada de exames, entrega de plano alimentar e suporte completo.
-            </p>
-          </div>
-        </details>
-
-        <!-- Item 5 -->
-        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
-          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
-            <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
-              Em quanto tempo consigo ver os primeiros resultados?
-            </span>
-            <span class="flex-shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center group-hover:bg-brand-200 transition-colors duration-200" aria-hidden="true">
-              <svg class="w-4 h-4 text-brand-700 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="px-4 sm:px-6 pb-5">
-            <div class="w-full h-px bg-brand-100 mb-4"></div>
-            <p class="text-brand-800 text-sm leading-relaxed">
-              Os primeiros resultados costumam aparecer logo nas primeiras semanas, como melhora na disposição, redução do inchaço e melhor digestão. Mudanças de composição corporal mais sólidas variam conforme o metabolismo e a adesão individual ao plano.
-            </p>
-          </div>
-        </details>
-
-        <!-- Item 6 -->
-        <details name="duvidas" class="bg-white border border-brand-200 rounded-xl">
-          <summary class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-xl group">
-            <span class="font-semibold text-brand-900 text-base leading-snug group-hover:text-brand-700 transition-colors duration-200">
-              Você trabalha com nutrição esportiva para atletas?
-            </span>
-            <span class="flex-shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center group-hover:bg-brand-200 transition-colors duration-200" aria-hidden="true">
-              <svg class="w-4 h-4 text-brand-700 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="px-4 sm:px-6 pb-5">
-            <div class="w-full h-px bg-brand-100 mb-4"></div>
-            <p class="text-brand-800 text-sm leading-relaxed">
-              Sim! Ofereço acompanhamento especializado em nutrição esportiva, com estratégias voltadas para melhorar seu desempenho, otimizar a recuperação muscular e promover uma composição corporal saudável — seja você um atleta ou praticante de atividade física regular.
-            </p>
-          </div>
-        </details>
-
-      </div>
-
-      <!-- FAQ CTA -->
-      <div class="mt-10 text-center">
-        <p class="text-brand-800 text-sm mb-4">Ainda tem dúvidas? Fala comigo direto no WhatsApp!</p>
-        <a href="https://wa.me/5562992717766" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2.5 wa-action text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 transition-all duration-200">
-          <img src="assets/icon-whatsapp.svg" alt="" class="w-4 h-4" />
-          Enviar mensagem
+        <a href="https://wa.me/5562992717766?text=Ol%C3%A1%2C%20Lu%C3%ADsa!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20agendar." target="_blank" rel="noopener"
+           class="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700">
+          Não achou sua dúvida? Pergunte no WhatsApp
         </a>
       </div>
 
+      <div class="divide-y divide-brand-200 border-y border-brand-200">
+        <details name="duvidas" class="group">
+          <summary class="flex items-start justify-between gap-6 py-5 text-lg font-semibold leading-snug text-brand-950 hover:text-brand-700">
+            Como funciona a consulta e o planejamento nutricional?
+            <svg class="faq-icon mt-1 h-5 w-5 shrink-0 text-brand-700" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M10 4v12M4 10h12"/></svg>
+          </summary>
+          <p class="pb-6 pr-10 leading-relaxed text-brand-800">
+            O atendimento é 100% individualizado. Na primeira consulta, avaliamos sua rotina, exames laboratoriais, histórico de saúde, preferências alimentares e objetivos. Com base nisso, monto uma estratégia prática e adaptada ao seu dia a dia, sem restrições desnecessárias ou fórmulas prontas.
+          </p>
+        </details>
+        <details name="duvidas" class="group">
+          <summary class="flex items-start justify-between gap-6 py-5 text-lg font-semibold leading-snug text-brand-950 hover:text-brand-700">
+            Vou precisar passar fome ou cortar tudo o que gosto?
+            <svg class="faq-icon mt-1 h-5 w-5 shrink-0 text-brand-700" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M10 4v12M4 10h12"/></svg>
+          </summary>
+          <p class="pb-6 pr-10 leading-relaxed text-brand-800">
+            Não. O objetivo é construir um plano sustentável a longo prazo. Trabalhamos com flexibilidade, encaixando os alimentos que você ama dentro da sua estratégia, para que você chegue aos seus objetivos sem sofrimento nem efeito sanfona.
+          </p>
+        </details>
+        <details name="duvidas" class="group">
+          <summary class="flex items-start justify-between gap-6 py-5 text-lg font-semibold leading-snug text-brand-950 hover:text-brand-700">
+            Como funciona o suporte entre as consultas?
+            <svg class="faq-icon mt-1 h-5 w-5 shrink-0 text-brand-700" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M10 4v12M4 10h12"/></svg>
+          </summary>
+          <p class="pb-6 pr-10 leading-relaxed text-brand-800">
+            Você não fica sozinho(a) durante o processo. Pelo WhatsApp, você tira dúvidas sobre substituições de alimentos, ajustes na rotina e orientações do dia a dia.
+          </p>
+        </details>
+        <details name="duvidas" class="group">
+          <summary class="flex items-start justify-between gap-6 py-5 text-lg font-semibold leading-snug text-brand-950 hover:text-brand-700">
+            O atendimento é presencial ou online?
+            <svg class="faq-icon mt-1 h-5 w-5 shrink-0 text-brand-700" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M10 4v12M4 10h12"/></svg>
+          </summary>
+          <p class="pb-6 pr-10 leading-relaxed text-brand-800">
+            Os dois. Atendo presencialmente em Anápolis, GO, e online para qualquer lugar. As duas modalidades têm a mesma qualidade: análise detalhada de exames, plano alimentar e suporte completo.
+          </p>
+        </details>
+        <details name="duvidas" class="group">
+          <summary class="flex items-start justify-between gap-6 py-5 text-lg font-semibold leading-snug text-brand-950 hover:text-brand-700">
+            Em quanto tempo vejo os primeiros resultados?
+            <svg class="faq-icon mt-1 h-5 w-5 shrink-0 text-brand-700" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M10 4v12M4 10h12"/></svg>
+          </summary>
+          <p class="pb-6 pr-10 leading-relaxed text-brand-800">
+            Os primeiros sinais costumam aparecer nas primeiras semanas, como mais disposição, menos inchaço e melhor digestão. Mudanças de composição corporal variam conforme o metabolismo e a adesão de cada pessoa ao plano.
+          </p>
+        </details>
+        <details name="duvidas" class="group">
+          <summary class="flex items-start justify-between gap-6 py-5 text-lg font-semibold leading-snug text-brand-950 hover:text-brand-700">
+            Você atende atletas e quem treina?
+            <svg class="faq-icon mt-1 h-5 w-5 shrink-0 text-brand-700" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M10 4v12M4 10h12"/></svg>
+          </summary>
+          <p class="pb-6 pr-10 leading-relaxed text-brand-800">
+            Sim. Ofereço acompanhamento em nutrição esportiva, com estratégias para desempenho, recuperação muscular e composição corporal saudável, seja você atleta ou praticante de atividade física regular.
+          </p>
+        </details>
+      </div>
     </div>
   </section>
 
 
   <!-- ===================== CONTATO ===================== -->
-  <section id="contato" class="bg-brand-100 py-14 sm:py-20">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row gap-8 lg:gap-16 items-start">
+  <section id="contato" class="bg-brand-100 py-16 sm:py-24">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
 
-      <!-- Contact Info -->
-      <div class="flex-1 max-w-sm">
-        <h2 class="section-title font-serif font-semibold text-4xl sm:text-5xl leading-none text-brand-900 mb-4">
-          Agende sua consulta
-        </h2>
-        <p class="text-brand-800 text-base leading-relaxed mb-8">
-          Respondo em até 24 horas pelo WhatsApp.
+      <div>
+        <h2 class="display section-title mb-4 text-brand-950">Vamos marcar sua consulta?</h2>
+        <p class="lede mb-8 max-w-md text-lg leading-relaxed text-brand-800">
+          Preencha ao lado e a mensagem já chega pronta no WhatsApp. Respondo em até 24 horas.
         </p>
 
-        <a href="https://wa.me/5562992717766" target="_blank" rel="noopener"
-           class="inline-flex min-h-11 items-center mb-5 text-sm font-semibold text-brand-800 underline underline-offset-4">
-          Abrir conversa no WhatsApp
-        </a>
-
-        <!-- Contact Details -->
-        <div class="flex flex-col gap-4">
-          <div class="flex items-center gap-3">
-            <div class="flex-shrink-0 w-9 h-9 bg-brand-200 rounded-lg flex items-center justify-center" aria-hidden="true">
-              <img src="assets/icon-phone.svg" alt="" class="w-4 h-4" />
-            </div>
-            <a href="tel:+5562992717766" class="text-brand-800 hover:text-brand-700 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded">(62) 99271-7766</a>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="flex-shrink-0 w-9 h-9 bg-brand-200 rounded-lg flex items-center justify-center" aria-hidden="true">
-              <img src="assets/icon-email.svg" alt="" class="w-4 h-4" />
-            </div>
-            <a href="mailto:nutriluisageovanna@icloud.com" class="text-brand-800 hover:text-brand-700 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded">nutriluisageovanna@icloud.com</a>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="flex-shrink-0 w-9 h-9 bg-brand-200 rounded-lg flex items-center justify-center" aria-hidden="true">
-              <img src="assets/icon-location.svg" alt="" class="w-4 h-4" />
-            </div>
-            <span class="text-brand-800 text-sm font-medium">Anápolis, GO</span>
-          </div>
-        </div>
+        <ul class="grid gap-2 text-brand-900">
+          <li>
+            <a href="tel:+5562992717766" class="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 hover:bg-white/70">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-950" aria-hidden="true"><img src="assets/icon-phone-claro.svg" alt="" class="h-4 w-4" /></span>
+              <span><span class="block text-sm text-brand-800">Telefone e WhatsApp</span><span class="font-semibold">(62) 99271-7766</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:nutriluisageovanna@icloud.com" class="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 hover:bg-white/70">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-950" aria-hidden="true"><img src="assets/icon-email-claro.svg" alt="" class="h-4 w-4" /></span>
+              <span class="min-w-0"><span class="block text-sm text-brand-800">E-mail</span><span class="block break-all font-semibold">nutriluisageovanna@icloud.com</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://instagram.com/luisageovanna.nutri" target="_blank" rel="noopener" class="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 hover:bg-white/70">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-950" aria-hidden="true"><img src="assets/icon-instagram.svg" alt="" class="h-4 w-4" /></span>
+              <span><span class="block text-sm text-brand-800">Instagram</span><span class="font-semibold">@luisageovanna.nutri</span></span>
+            </a>
+          </li>
+          <li class="flex min-h-12 items-center gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-950" aria-hidden="true"><img src="assets/icon-location-claro.svg" alt="" class="h-4 w-4" /></span>
+            <span><span class="block text-sm text-brand-800">Presencial</span><span class="font-semibold">Anápolis, GO</span></span>
+          </li>
+        </ul>
       </div>
 
-      <!-- Contact Form -->
-      <div id="contact-form-panel" class="flex-1 max-w-lg w-full">
-        <div class="bg-white rounded-2xl p-5 sm:p-8 border border-brand-200">
-          <form id="contact-form" novalidate>
+      <form id="contact-form" class="rounded-[1.75rem] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(78,50,16,0.45)] sm:p-9" novalidate>
+        <fieldset class="mb-6">
+          <legend class="mb-3 font-semibold text-brand-950">Como prefere ser atendido(a)?</legend>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="choice relative"><input type="radio" name="modalidade" value="online" checked><span>Online</span></label>
+            <label class="choice relative"><input type="radio" name="modalidade" value="presencial em Anápolis"><span>Presencial</span></label>
+            <label class="choice relative"><input type="radio" name="modalidade" value="ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </fieldset>
 
-            <div class="flex flex-col gap-5">
-              <!-- Nome -->
-              <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-brand-900" for="nome">
-                  Nome <span class="text-brand-700" aria-hidden="true">*</span>
-                  <span class="sr-only">(obrigatório)</span>
-                </label>
-                <input
-                  type="text"
-                  id="nome"
-                  name="nome"
-                  autocomplete="name"
-                  placeholder="Seu nome completo"
-                  required
-                  class="w-full px-4 py-3 rounded-xl border border-brand-600 bg-white text-brand-900 text-base placeholder:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200"
-                />
-                <p id="nome-error" class="field-error text-sm text-red-800" aria-live="polite"></p>
-              </div>
-
-              <!-- Telefone -->
-              <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-brand-900" for="telefone">
-                  Telefone / WhatsApp <span class="text-brand-700" aria-hidden="true">*</span>
-                  <span class="sr-only">(obrigatório)</span>
-                </label>
-                <input
-                  type="tel"
-                  id="telefone"
-                  name="telefone"
-                  autocomplete="tel"
-                  placeholder="(62) 99999-9999"
-                  required
-                  class="w-full px-4 py-3 rounded-xl border border-brand-600 bg-white text-brand-900 text-base placeholder:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200"
-                />
-                <p id="telefone-error" class="field-error text-sm text-red-800" aria-live="polite"></p>
-              </div>
-
-              <!-- Mensagem -->
-              <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-brand-900" for="mensagem">Mensagem <span class="text-brand-700 font-normal">(opcional)</span></label>
-                <textarea
-                  id="mensagem"
-                  name="mensagem"
-                  rows="4"
-                  placeholder="Ex.: Gostaria de agendar uma consulta online."
-                  class="w-full px-4 py-3 rounded-xl border border-brand-600 bg-white text-brand-900 text-base placeholder:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent transition-all duration-200 resize-none"
-                ></textarea>
-              </div>
-
-              <!-- Submit Button -->
-              <button
-                type="submit"
-                class="w-full flex items-center justify-center gap-2.5 wa-action text-white font-semibold text-base py-4 rounded-xl shadow-md hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 transition-all duration-200 mt-1"
-              >
-                <img src="assets/icon-whatsapp.svg" alt="" class="w-5 h-5" aria-hidden="true" />
-                Continuar no WhatsApp
-              </button>
-
-              <p class="text-brand-700 text-xs text-center">
-                Confira e envie a mensagem pelo WhatsApp.
-              </p>
-              <p class="text-brand-700 text-xs text-center">
-                Seus dados são usados apenas para responder ao seu contato.
-              </p>
-            </div>
-
-          </form>
+        <div class="mb-5">
+          <label for="nome" class="mb-2 block font-semibold text-brand-950">Seu nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required class="field" placeholder="Como posso te chamar?" />
+          <p id="nome-error" class="field-error mt-2 text-sm text-red-800" aria-live="polite"></p>
         </div>
-      </div>
 
+        <div class="mb-6">
+          <label for="mensagem" class="mb-2 block font-semibold text-brand-950">Seu objetivo <span class="font-normal text-brand-700">(opcional)</span></label>
+          <textarea id="mensagem" name="mensagem" rows="3" class="field resize-none" placeholder="Ex.: quero melhorar minha alimentação e ter mais disposição."></textarea>
+        </div>
+
+        <button type="submit" class="btn-wa flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full text-base font-semibold">
+          <img src="assets/icon-whatsapp.svg" alt="" class="h-5 w-5" />
+          Continuar no WhatsApp
+        </button>
+        <p class="mt-4 text-center text-sm text-brand-800">
+          Abre o WhatsApp com a mensagem pronta para você conferir e enviar. Nada é salvo neste site.
+        </p>
+      </form>
     </div>
   </section>
 
-
   </main>
 
+
   <!-- ===================== FOOTER ===================== -->
-  <footer class="site-footer pt-10 pb-20 md:py-12">
-    <div class="max-w-6xl mx-auto px-6 text-brand-100/85">
-
-      <!-- Footer Content -->
-      <div class="grid gap-7 md:grid-cols-[1.2fr_0.7fr_1fr] md:gap-10">
-
-        <!-- Brand Column -->
+  <footer class="bg-[var(--espresso)] pb-28 pt-12 text-brand-100/80 md:pb-12">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p class="font-semibold text-brand-50 text-sm">Luísa Geovanna Nutricionista</p>
-          <p class="mt-2 text-sm leading-relaxed max-w-[30ch]">
-            Nutrição personalizada para uma vida mais saudável e equilibrada.
-          </p>
-          <!-- Social Links (44x44px touch targets) -->
-          <div class="flex items-center gap-2 mt-4">
-            <a href="https://instagram.com/luisageovanna.nutri" target="_blank" rel="noopener" aria-label="Instagram da Luísa Geovanna" class="w-11 h-11 rounded-full border border-brand-100/20 flex items-center justify-center hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 transition-colors duration-200">
-              <img src="assets/icon-instagram.svg" alt="" class="w-[18px] h-[18px]" />
-            </a>
-            <a href="mailto:nutriluisageovanna@icloud.com" aria-label="Enviar e-mail para Luísa Geovanna" class="w-11 h-11 rounded-full border border-brand-100/20 flex items-center justify-center hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 transition-colors duration-200">
-              <img src="assets/icon-footer-email.svg" alt="" class="w-[18px] h-[18px]" />
-            </a>
-            <a href="tel:+5562992717766" aria-label="Ligar para o consultório" class="w-11 h-11 rounded-full border border-brand-100/20 flex items-center justify-center hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 transition-colors duration-200">
-              <img src="assets/icone-telefone.svg" alt="" class="w-[18px] h-[18px]" />
-            </a>
-          </div>
+          <img src="assets/Logo-Horizontal.svg" alt="Luísa Geovanna Nutricionista" class="h-9 w-auto brightness-0 invert" width="216" height="36" loading="lazy" />
+          <p class="mt-4 max-w-[34ch] text-sm leading-relaxed">Nutricionista com atendimento online e presencial em Anápolis, GO. CRN 25149.</p>
         </div>
-
-        <!-- Navigation Column -->
-        <nav aria-label="Navegação secundária no rodapé">
-          <p class="text-brand-50 font-semibold text-sm mb-1">Navegação</p>
-          <ul class="flex flex-wrap gap-x-4 md:flex-col md:items-start">
-            <li><a href="#inicio" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Início</a></li>
-            <li><a href="#sobre" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Sobre</a></li>
-            <li><a href="#servicos" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Serviços</a></li>
-            <li><a href="#faq" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Dúvidas</a></li>
-            <li><a href="#contato" class="inline-flex py-1.5 text-sm hover:underline underline-offset-4">Contato</a></li>
+        <nav aria-label="Rodapé">
+          <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+            <li><a href="#como-funciona" class="inline-flex py-2 hover:text-white hover:underline underline-offset-4">Como funciona</a></li>
+            <li><a href="#servicos" class="inline-flex py-2 hover:text-white hover:underline underline-offset-4">Atendimentos</a></li>
+            <li><a href="#sobre" class="inline-flex py-2 hover:text-white hover:underline underline-offset-4">Sobre</a></li>
+            <li><a href="#faq" class="inline-flex py-2 hover:text-white hover:underline underline-offset-4">Dúvidas</a></li>
+            <li><a href="#contato" class="inline-flex py-2 hover:text-white hover:underline underline-offset-4">Contato</a></li>
           </ul>
         </nav>
-
-        <!-- Contact Column -->
-        <div class="flex flex-col gap-2">
-          <p class="text-brand-50 font-semibold text-sm mb-1">Contato</p>
-          <div class="flex items-center gap-2">
-            <img src="assets/icon-footer-phone.svg" alt="" class="w-3.5 h-3.5" aria-hidden="true" />
-            <a href="tel:+5562992717766" class="text-sm py-1 hover:underline underline-offset-4">(62) 99271-7766</a>
-          </div>
-          <div class="flex items-center gap-2">
-            <img src="assets/icon-footer-email.svg" alt="" class="w-3.5 h-3.5" aria-hidden="true" />
-            <a href="mailto:nutriluisageovanna@icloud.com" class="text-sm py-1 break-all hover:underline underline-offset-4">nutriluisageovanna@icloud.com</a>
-          </div>
-          <div class="flex items-center gap-2">
-            <img src="assets/icon-crn.svg" alt="" class="w-3.5 h-3.5" aria-hidden="true" />
-            <span class="text-sm">CRN: 25149</span>
-          </div>
-        </div>
-
       </div>
-
-      <!-- Footer Bottom -->
-      <div class="mt-7 border-t border-brand-100/15 pt-4 flex flex-wrap justify-between gap-x-5 gap-y-2 text-xs text-brand-100/75">
+      <div class="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-brand-100/65">
         <p>© 2026 Luísa Geovanna. Todos os direitos reservados.</p>
         <p>Desenvolvido por Torry.</p>
       </div>
@@ -845,123 +742,135 @@
   </footer>
 
 
-  <!-- ===================== FLOATING WHATSAPP ===================== -->
-  <a id="floating-whatsapp" href="https://wa.me/5562992717766" target="_blank" rel="noopener" aria-label="Falar com Luísa no WhatsApp"
-     class="floating-whatsapp wa-action fixed z-50 w-12 h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all duration-200">
-    <img src="assets/icon-whatsapp-float.svg" alt="" class="w-6 h-6" />
+  <!-- CTA fixo: aparece depois do botão do topo e some na área de contato -->
+  <a id="sticky-cta" href="https://wa.me/5562992717766?text=Ol%C3%A1%2C%20Lu%C3%ADsa!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"
+     class="sticky-cta btn-wa inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full px-7 text-base font-semibold" tabindex="-1" aria-hidden="true">
+    <img src="assets/icon-whatsapp.svg" alt="" class="h-5 w-5" />
+    Agendar pelo WhatsApp
   </a>
 
 
-  <!-- ===================== SCRIPTS ===================== -->
   <script>
+    const WHATSAPP = '5562992717766';
+    const header = document.getElementById('header');
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
-    const header = document.getElementById('header');
 
-    function setMobileMenu(open, options = {}) {
+    /* ---------- Menu do celular ---------- */
+    function setMenu(open, { returnFocus = false } = {}) {
       mobileMenu.inert = !open;
       hamburger.setAttribute('aria-expanded', String(open));
-      hamburger.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-      if (open && options.focusFirst) {
-        void mobileMenu.offsetHeight;
-        const firstLink = mobileMenu.querySelector('a');
-        if (firstLink) firstLink.focus();
-      }
-      if (!open && options.returnFocus) hamburger.focus();
+      hamburger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      if (open) mobileMenu.querySelector('a')?.focus({ preventScroll: true });
+      if (!open && returnFocus) hamburger.focus();
     }
-
-    hamburger.addEventListener('click', () => setMobileMenu(mobileMenu.inert, { focusFirst: true }));
-    mobileMenu.addEventListener('click', event => {
-      if (event.target.closest('a')) setMobileMenu(false);
-    });
-    document.addEventListener('click', event => {
-      if (!mobileMenu.inert && !header.contains(event.target)) setMobileMenu(false);
-    });
-    document.addEventListener('keydown', event => {
+    hamburger.addEventListener('click', () => setMenu(mobileMenu.inert));
+    mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', e => {
       if (mobileMenu.inert) return;
-      if (event.key === 'Escape') {
-        setMobileMenu(false, { returnFocus: true });
-      }
-      if (event.key === 'Tab') {
-        const links = [...mobileMenu.querySelectorAll('a')];
-        if (!links.length) return;
-        const first = links[0];
-        const last = links[links.length - 1];
-        if (event.shiftKey && document.activeElement === hamburger) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          hamburger.focus();
-        }
+      if (e.key === 'Escape') setMenu(false, { returnFocus: true });
+      if (e.key === 'Tab') {
+        const items = [hamburger, ...mobileMenu.querySelectorAll('a')];
+        const i = items.indexOf(document.activeElement);
+        if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+        if (e.shiftKey && i === 0) { e.preventDefault(); items[items.length - 1].focus(); }
       }
     });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setMobileMenu(false));
+    matchMedia('(min-width: 1024px)').addEventListener('change', () => setMenu(false));
 
-    function updateHeader() {
-      header.classList.toggle('hero-scrolled', window.scrollY > 24);
-    }
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    updateHeader();
+    /* ---------- Sombra do header ao rolar ---------- */
+    const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
+    /* ---------- CTA fixo + seção atual no menu ---------- */
     if ('IntersectionObserver' in window) {
-      const floatingWhatsapp = document.getElementById('floating-whatsapp');
-      const contactObserver = new IntersectionObserver(([entry]) => {
-        floatingWhatsapp.hidden = entry.isIntersecting;
-      }, { rootMargin: '-15% 0px -15% 0px' });
-      contactObserver.observe(document.getElementById('contato'));
+      const sticky = document.getElementById('sticky-cta');
+      const state = { heroCta: true, contato: false };
+      const sync = () => {
+        const show = !state.heroCta && !state.contato;
+        sticky.classList.toggle('is-visible', show);
+        sticky.toggleAttribute('aria-hidden', !show);
+        sticky.tabIndex = show ? 0 : -1;
+      };
+      new IntersectionObserver(([e]) => { state.heroCta = e.isIntersecting || e.boundingClientRect.top > 0; sync(); })
+        .observe(document.getElementById('hero-cta'));
+      new IntersectionObserver(([e]) => { state.contato = e.isIntersecting; sync(); }, { rootMargin: '0px 0px -20% 0px' })
+        .observe(document.getElementById('contato'));
+
+      const links = [...document.querySelectorAll('#header .nav-link')];
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          links.forEach(l => l.toggleAttribute('aria-current', l.hash === '#' + entry.target.id));
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('main section[id]').forEach(s => sectionObserver.observe(s));
     }
 
-    const contactForm = document.getElementById('contact-form');
-    const inputNome = document.getElementById('nome');
-    const inputTelefone = document.getElementById('telefone');
+    /* ---------- Atendimentos: entrada dos cards e ilustrações em movimento ---------- */
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealItems = document.querySelectorAll('[data-reveal]');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach(el => el.classList.add('is-in'));
+    } else {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px' });
+      revealItems.forEach(el => revealObserver.observe(el));
 
-    function setFieldError(input, message) {
-      const error = document.getElementById(`${input.id}-error`);
-      const baseDescribedby = input.dataset.describedby ?? '';
-      error.textContent = message;
-      input.toggleAttribute('data-invalid', Boolean(message));
-      if (message) {
-        input.setAttribute('aria-invalid', 'true');
-        input.setAttribute('aria-describedby', [baseDescribedby, error.id].filter(Boolean).join(' '));
-      } else {
-        input.removeAttribute('aria-invalid');
-        if (baseDescribedby) input.setAttribute('aria-describedby', baseDescribedby);
-        else input.removeAttribute('aria-describedby');
-      }
+      const stage = document.getElementById('servicos');
+      const basket = stage.querySelector('[data-parallax="basket"]');
+      const plate = stage.querySelector('[data-parallax="plate"]');
+      let ticking = false;
+      const paint = () => {
+        ticking = false;
+        const r = stage.getBoundingClientRect();
+        // progresso de -1 (seção entrando por baixo) a 1 (saindo por cima)
+        const p = Math.max(-1, Math.min(1, ((innerHeight / 2) - (r.top + r.height / 2)) / ((innerHeight + r.height) / 2)));
+        basket.style.transform = `translate3d(0, ${p * -40}px, 0) rotate(${p * -6}deg)`;
+        plate.style.transform = `translate3d(0, ${p * -60}px, 0) rotate(${p * 70}deg)`;
+      };
+      const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+      addEventListener('scroll', request, { passive: true });
+      addEventListener('resize', request);
+      paint();
     }
 
-    [inputNome, inputTelefone].forEach(input => {
-      input.dataset.describedby = input.getAttribute('aria-describedby') || '';
-      input.addEventListener('input', () => {
-        if (input.hasAttribute('aria-invalid')) setFieldError(input, '');
-      });
-    });
+    /* ---------- Formulário → WhatsApp ---------- */
+    const form = document.getElementById('contact-form');
+    const nome = document.getElementById('nome');
+    const nomeError = document.getElementById('nome-error');
 
-    contactForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const nome = inputNome.value.trim();
-      const telefone = inputTelefone.value.trim();
-      const mensagem = document.getElementById('mensagem').value.trim();
-      const phoneDigits = telefone.replace(/\D/g, '');
-      const validPhone = /^\+?[0-9().\s-]+$/.test(telefone) &&
-        (telefone.startsWith('+') ? phoneDigits.length >= 7 && phoneDigits.length <= 15 : /^\d{10,11}$/.test(phoneDigits));
+    function setNomeError(msg) {
+      nomeError.textContent = msg;
+      if (msg) { nome.setAttribute('aria-invalid', 'true'); nome.setAttribute('aria-describedby', 'nome-error'); }
+      else { nome.removeAttribute('aria-invalid'); nome.removeAttribute('aria-describedby'); }
+    }
+    nome.addEventListener('input', () => { if (nome.hasAttribute('aria-invalid')) setNomeError(''); });
 
-      setFieldError(inputNome, nome ? '' : 'Informe seu nome.');
-      setFieldError(inputTelefone, validPhone ? '' : 'Informe um telefone com DDD. Para números do exterior, inclua + e o código do país.');
-      const invalidField = contactForm.querySelector('[aria-invalid="true"]');
-      if (invalidField) {
-        invalidField.focus();
-        return;
-      }
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const valorNome = nome.value.trim();
+      if (!valorNome) { setNomeError('Escreva seu nome para a Luísa saber com quem está falando.'); nome.focus(); return; }
 
-      const texto = `Olá, Luísa! Me chamo ${nome} e meu telefone é ${telefone}. ${mensagem || 'Gostaria de agendar uma consulta.'}`;
-      const url = `https://wa.me/5562992717766?text=${encodeURIComponent(texto)}`;
+      const modalidade = form.elements.modalidade.value;
+      const objetivo = document.getElementById('mensagem').value.trim();
+      const partes = [`Olá, Luísa! Me chamo ${valorNome} e gostaria de agendar uma consulta.`];
+      partes.push(modalidade === 'ainda não sei'
+        ? 'Ainda não sei se prefiro online ou presencial.'
+        : `Tenho interesse no atendimento ${modalidade}.`);
+      if (objetivo) partes.push(`Meu objetivo: ${objetivo}`);
+
+      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(partes.join(' '))}`;
       const win = window.open(url, '_blank');
       if (win) win.opener = null;
-      else window.location.assign(url);
+      else location.assign(url);
     });
   </script>
-
 </body>
 </html>
