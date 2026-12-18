@@ -109,8 +109,11 @@
     #hamburger[aria-expanded="true"] .menu-line-bottom { transform: translateY(-6px) rotate(-45deg); }
 
     #mobile-menu {
-      position: fixed;
-      inset: var(--header-height) 0 0;
+      /* absolute + altura explícita: o blur do header vira o "containing block" de filhos fixed */
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      height: calc(100vh - var(--header-height));
+      height: calc(100dvh - var(--header-height));
       background-color: var(--leite);
       overflow-y: auto;
       overscroll-behavior: contain;
